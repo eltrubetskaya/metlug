@@ -11,6 +11,7 @@ use Doctrine\Persistence\ManagerRegistry;
  * @method Installation|null findOneBy(array $criteria, array $orderBy = null)
  * @method Installation[]    findAll()
  * @method Installation[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
+ * @extends \Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository<\App\Entity\Installation>
  */
 class InstallationRepository extends ServiceEntityRepository
 {

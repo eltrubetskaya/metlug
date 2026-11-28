@@ -3,6 +3,7 @@
 namespace App\Command;
 
 
+use Symfony\Component\Console\Attribute\AsCommand;
 use App\Entity\Installation;
 use App\Entity\User;
 use App\Service\MailService;
@@ -14,39 +15,20 @@ use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\Routing\RouterInterface;
 
+#[AsCommand(name: 'app:send-email:create-installation', description: 'Send Emails')]
 class SendInstallationEmailCommand extends Command
 {
-    /**
-     * @var RouterInterface
-     */
-    private $router;
-
-    /**
-     * @var ManagerRegistry
-     */
-    private $doctrine;
-
-    /**
-     * @var MailService
-     */
-    private $mailService;
-
     public function __construct(
-        RouterInterface $router,
-        ManagerRegistry $doctrine,
-        MailService $mailService
+        private readonly RouterInterface $router,
+        private readonly ManagerRegistry $doctrine,
+        private readonly MailService $mailService
     ) {
-        $this->router = $router;
-        $this->doctrine = $doctrine;
-        $this->mailService = $mailService;
         parent::__construct();
     }
 
-    protected function configure()
+    protected function configure(): void
     {
         $this
-            ->setName('app:send-email:create-installation')
-            ->setDescription('Send Emails')
             ->addArgument('title', InputArgument::REQUIRED, 'Installation title')
             ->addArgument('email', InputArgument::OPTIONAL, 'email');
     }
@@ -54,17 +36,17 @@ class SendInstallationEmailCommand extends Command
     /**
      * @return int
      */
-    protected function execute(InputInterface $input, OutputInterface $output)
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $email = $input->getArgument('email');
         $title = $input->getArgument('title');
+        $io = new SymfonyStyle($input, $output);
 
         /** @var Installation $installation */
         $installation = $this->doctrine->getRepository(Installation::class)->findOneBy([
             'title' => $title
         ]);
         if ($installation) {
-            $io = new SymfonyStyle($input, $output);
             if ($email) {
                 try {
                     $this->mailService->sendMail($email, $installation->getDescription(), MailService::CREATE_INSTALLATION_TEMPLATE . $title, [
@@ -77,11 +59,11 @@ class SendInstallationEmailCommand extends Command
 
                     $io->error('Error: ' . $exception->getMessage());
 
-                    return 0;
+                    return Command::SUCCESS;
                 }
                 $io->success('Email was sent.');
 
-                return 0;
+                return Command::SUCCESS;
             }
             $users = $this->doctrine->getRepository(User::class)->findAll();
             foreach ($users as $user) {
@@ -98,9 +80,11 @@ class SendInstallationEmailCommand extends Command
                 }
             }
             $io->success('Email was sent.');
+
+            return Command::SUCCESS;
         }
         $io->error('Installation not found ' . $title);
 
-        return 0;
+        return Command::FAILURE;
     }
 }

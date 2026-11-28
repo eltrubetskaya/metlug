@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use Doctrine\Persistence\ManagerRegistry;
 use App\Entity\Comment;
 use App\Entity\Installation;
 use App\Entity\User;
@@ -10,42 +11,35 @@ use App\Repository\CommentRepository;
 use App\Repository\UserRepository;
 use App\Service\MailService;
 use App\Service\UploadService;
-use Doctrine\Common\Collections\Criteria;
 use Psr\Log\LoggerInterface;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\ParamConverter;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\HttpFoundation\File\Exception\FileException;
-use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Bridge\Doctrine\Attribute\MapEntity;
+use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-/**
- * @Route("/comment/{installationId}")
- * @ParamConverter("installation", options={"id" = "installationId"})
- */
+#[Route(path: '/comment/{installationId}')]
 class CommentController extends AbstractController
 {
-    /**
-     * @Route("/", name="comment_index", methods={"GET"})
-     */
-    public function index(CommentRepository $commentRepository, Installation $installation): Response
+    public function __construct(private readonly ManagerRegistry $managerRegistry)
+    {
+    }
+    #[Route(path: '/', name: 'comment_index', methods: ['GET'])]
+    public function index(CommentRepository $commentRepository, #[MapEntity(id: 'installationId')] Installation $installation): Response
     {
         return $this->render('comment/index.html.twig', [
             'comments' => $commentRepository->findBy([
                 'installation' => $installation,
-            ], ['createdAt' => Criteria::DESC]),
+            ], ['createdAt' => 'DESC']),
         ]);
     }
 
-    /**
-     * @Route("/create", name="comment_create", methods={"GET","POST"})
-     */
+    #[Route(path: '/create', name: 'comment_create', methods: ['GET', 'POST'])]
     public function create(
         Request $request,
-        Installation $installation,
+        #[MapEntity(id: 'installationId')] Installation $installation,
         UserRepository $repository,
         MailService $mailService,
         LoggerInterface $logger,
@@ -132,10 +126,8 @@ class CommentController extends AbstractController
 //        ]);
     }
 
-    /**
-     * @Route("/new", name="comment_new", methods={"GET","POST"})
-     */
-    public function new(Request $request, Installation $installation, UserRepository $repository, MailService $mailService, LoggerInterface $logger): Response
+    #[Route(path: '/new', name: 'comment_new', methods: ['GET', 'POST'])]
+    public function new(Request $request, #[MapEntity(id: 'installationId')] Installation $installation, UserRepository $repository, MailService $mailService, LoggerInterface $logger): Response
     {
         /** @var User $user */
         $user = $this->getUser();
@@ -149,7 +141,7 @@ class CommentController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             $comment->setUser($user);
-            $entityManager = $this->getDoctrine()->getManager();
+            $entityManager = $this->managerRegistry->getManager();
             $entityManager->persist($comment);
             $entityManager->flush();
             try {
@@ -179,9 +171,7 @@ class CommentController extends AbstractController
         ]);
     }
 
-    /**
-     * @Route("/{id}", name="comment_show", methods={"GET"})
-     */
+    #[Route(path: '/{id}', name: 'comment_show', methods: ['GET'])]
     public function show(Comment $comment): Response
     {
         return $this->render('comment/show.html.twig', [
@@ -189,20 +179,18 @@ class CommentController extends AbstractController
         ]);
     }
 
-    /**
-     * @Route("/{id}/edit", name="comment_edit", methods={"GET","POST"})
-     * @IsGranted("ROLE_USER")
-     */
-    public function edit(Request $request, Comment $comment, Installation $installation): Response
+    #[IsGranted('ROLE_USER')]
+    #[Route(path: '/{id}/edit', name: 'comment_edit', methods: ['GET', 'POST'])]
+    public function edit(Request $request, Comment $comment, #[MapEntity(id: 'installationId')] Installation $installation): Response
     {
         if ($this->getUser()->getId() !== $comment->getUser()->getId()) {
-            $this->createAccessDeniedException();
+            throw $this->createAccessDeniedException();
         }
         $form = $this->createForm(CommentType::class, $comment);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $this->getDoctrine()->getManager()->flush();
+            $this->managerRegistry->getManager()->flush();
 
             return $this->redirectToRoute('comment_index', ['installationId' => $installation->getId()]);
         }
@@ -213,17 +201,15 @@ class CommentController extends AbstractController
         ]);
     }
 
-    /**
-     * @Route("/{id}", name="comment_delete", methods={"DELETE"})
-     * @IsGranted("ROLE_USER")
-     */
-    public function delete(Request $request, Comment $comment, Installation $installation): Response
+    #[IsGranted('ROLE_USER')]
+    #[Route(path: '/{id}', name: 'comment_delete', methods: ['DELETE'])]
+    public function delete(Request $request, Comment $comment, #[MapEntity(id: 'installationId')] Installation $installation): Response
     {
         if ($this->getUser()->getId() !== $comment->getUser()->getId()) {
-            $this->createAccessDeniedException();
+            throw $this->createAccessDeniedException();
         }
         if ($this->isCsrfTokenValid('delete'.$comment->getId(), $request->request->get('_token'))) {
-            $entityManager = $this->getDoctrine()->getManager();
+            $entityManager = $this->managerRegistry->getManager();
             $entityManager->remove($comment);
             $entityManager->flush();
         }

@@ -2,7 +2,12 @@
 
 namespace App\Service;
 
-use Symfony\Component\HttpFoundation\Session\Session;
+use Symfony\Component\HttpFoundation\Exception\SessionNotFoundException;
+use Symfony\Component\HttpFoundation\RequestStack;
+use Symfony\Component\HttpFoundation\Session\FlashBagAwareSessionInterface;
+use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
+use Symfony\Component\Mailer\MailerInterface;
+use Symfony\Component\Mime\Email;
 use Twig\Environment;
 use Twig\Error\LoaderError;
 use Twig\Error\RuntimeError;
@@ -16,83 +21,65 @@ class MailService
     public const CREATE_INSTALLATION_TEMPLATE = 'email/';
     public const CREATE_COMMENT_TEMPLATE = 'email/new_comment';
 
-    /**
-     * @var Session
-     */
-    protected $session;
-
-    /**
-     * @var \Swift_Mailer
-     */
-    protected $mailer;
-
-    /**
-     * @var string
-     */
-    protected $from;
-
-    /**
-     * @var Environment
-     */
-    protected $templating;
-
-    public function __construct(Session $session, \Swift_Mailer $mailer, string $from, Environment $templating)
-    {
-        $this->session = $session;
-        $this->mailer = $mailer;
-        $this->from = $from;
-        $this->templating = $templating;
+    public function __construct(
+        protected RequestStack $requestStack,
+        protected MailerInterface $mailer,
+        protected string $from,
+        protected Environment $templating,
+    ) {
     }
 
     /**
-     * @param $sendTo
-     * @param $template
-     *
-     * @return bool|int
-     *
      * @throws LoaderError
      * @throws RuntimeError
      * @throws SyntaxError
      */
-    public function sendMail($sendTo, string $subject, $template, array $params = [])
+    public function sendMail($sendTo, string $subject, $template, array $params = []): bool
     {
         try {
-            $message = (new \Swift_Message("The «METLUG» Theatre - " . $subject))
-                ->setFrom($this->from)
-                ->setTo($sendTo)
-                ->setBody($this->renderMail($template . '.html.twig', $params), 'text/html')
+            $message = (new Email())
+                ->subject('The «METLUG» Theatre - ' . $subject)
+                ->from($this->from)
+                ->to($sendTo)
+                ->html($this->renderMail($template . '.html.twig', $params))
             ;
 
-            return $this->mailer->send($message);
-        } catch (\Swift_TransportException $e) {
-            //log mail fail
+            $this->mailer->send($message);
 
-            $this->session->getFlashBag()->add('danger', 'There was a problem sending email to "' . $sendTo . '": ' . $e->getMessage());
+            return true;
+        } catch (TransportExceptionInterface $e) {
+            //log mail fail
+            $this->addFlash('danger', 'There was a problem sending email to "' . $sendTo . '": ' . $e->getMessage());
 
             return false;
         }
     }
 
     /**
-     * @param $name
-     * @param $params
-     *
-     * @return string
-     *
      * @throws LoaderError
      * @throws RuntimeError
      * @throws SyntaxError
      */
-    public function renderMail($name, $params)
+    public function renderMail($name, $params): string
     {
         return $this->templating->render($name, $params);
     }
 
-    /**
-     * @return \Swift_Mailer
-     */
-    public function getMailer()
+    public function getMailer(): MailerInterface
     {
         return $this->mailer;
+    }
+
+    private function addFlash(string $type, string $message): void
+    {
+        try {
+            $session = $this->requestStack->getSession();
+        } catch (SessionNotFoundException) {
+            return; // e.g. when called from a console command
+        }
+
+        if ($session instanceof FlashBagAwareSessionInterface) {
+            $session->getFlashBag()->add($type, $message);
+        }
     }
 }
