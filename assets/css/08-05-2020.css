@@ -1,0 +1,434 @@
+/*
+ * Base structure
+ */
+/* indie-flower-regular - latin */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat+Alternates:ital,wght@1,600;1,700&family=Cormorant+Infant:ital,wght@1,600&family=Bellota:ital,wght@1,700&family=Balsamiq+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ruslan+Display&family=Caveat:wght@400;700&family=Marck+Script&family=Neucha&display=swap');
+
+html,
+    body {
+    background-image: url(../img/wood_texture_fence_knothole_old_wood_texture_wooden_wooden_texture-554367.jpg);
+    background-repeat: no-repeat;
+    background-size: 100% 100vh;
+    color: #000;
+    text-align: center;
+    margin: 0;
+    overflow: hidden;
+    height: 100vh;
+}
+
+h1, h2, h3, h4, h5 {
+    font-family: 'Caveat', cursive;
+}
+h1 {
+    text-decoration: underline;
+    font-size: 1.75em;
+}
+h2 {
+    font-size: 1em;
+}
+
+.wrapper {
+    padding: 1.5rem 0;
+    flex: 0 0 100%;
+    max-width: 100%;
+    position: fixed;
+    top: 27%;
+}
+.tearoff {
+    width: 680px;
+    -webkit-filter: drop-shadow(1px 1px 2px hsla(0, 0%, 0%, .25));
+}
+.paper-4 {
+    position: absolute;
+    top: -150px;
+}
+.paper-5 {
+    position: fixed;
+    top: 5px;
+}
+@media only screen and (max-width: 1190px) {
+    body {
+        overflow: auto;
+    }
+    .wrapper {
+        top: auto;
+        position: relative;
+    }
+
+    .tearoff {
+        margin-left: 20%;
+    }
+    .paper-4 {
+        position: absolute;
+        top: 50px;
+    }
+    .ml1 {
+        padding-top: 220px !important;
+    }
+    .ml9 {
+        position: absolute !important;
+        top: auto;
+        margin-top: 100px;
+    }
+    .ml7 {
+        margin-top: 100px !important;
+        margin-left: 0  !important;
+    }
+    .paper-5 {
+        position: relative;
+        top: auto;
+        margin-top: 100px;
+    }
+
+    .paper-3 {
+        top: auto !important;
+    }
+    .paper-6 {
+        position: relative !important;
+        bottom: auto !important;
+        margin-top: 100px;
+        margin-left: 0 !important;
+    }
+    .ml16 {
+        top: 180px !important;
+    }
+    .paper-10 {
+        position: relative !important;
+        top: 50px !important;
+        margin-top: 100px;
+    }
+    .ml10 {
+        position: absolute !important;
+        margin-top: 200px !important;
+    }
+    .paper-11 {
+        position: relative !important;
+        top: 50px !important;
+    }
+    .ml4 {
+        position: absolute !important;
+        margin-top: 165px !important;
+        margin-left: -115px !important;
+    }
+}
+@media only screen and (max-width: 960px) {
+    .tearoff {
+        margin-left: auto;
+    }
+    #block-first h3 {
+        font-size: 2em !important;
+    }
+}
+
+.j_tiket {
+    background-color: #fff;
+    float: left;
+    font-size: 3em;
+    text-align: center;
+    font-weight: 700;
+    width: 480px;
+    min-height: 440px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+p {
+    background-color: #fff;
+    background-clip: padding-box;
+    border-left: 3px dotted #fff;
+    float: right;
+    margin-bottom: .15em;
+    text-align: center;
+    padding: 5px 0;
+    position: relative;
+    width: 197px;
+    font-family: 'Caveat', cursive;
+    font-size: 1.75em;
+}
+
+p:hover {
+    animation: tearoff 1s both;
+    cursor: default;
+    transform-origin: 0 100%;
+    z-index: 10;
+    -webkit-filter: drop-shadow(1px 1px 2px hsla(0, 0%, 0%, .25));
+}
+
+@keyframes tearoff {
+    50% {
+        left: 0;
+    }
+    60% {
+        transform: rotate(5deg);
+    }
+    100% {
+        left: 1.5em;
+    }
+}
+#block-first img {
+    width: 20%;
+}
+#block-first {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    min-height: 50px;
+    margin-bottom: 150px;
+}
+#block-first h3 {
+    font-weight: 900;
+    font-size: 3em;
+    text-shadow: 1px 1px #d3d3d3;
+}
+
+.color-white {
+    color: #fff;
+    box-shadow: 2px 2px 2px 1px rgba(0, 0, 0, 0.2);
+}
+
+.color-red {
+    color: red;
+}
+#title {
+    font-family: 'Balsamiq Sans', cursive;
+    text-decoration: none;
+}
+#title-l {
+    font-family: 'Marck Script', cursive;
+    text-decoration: none;
+}
+.ml6 {
+    position: relative;
+    font-weight: 900;
+    font-size: 1.75em;
+    padding-top: 150px;
+    font-family: 'Balsamiq Sans', cursive;
+}
+
+.ml6 .text-wrapper {
+    position: relative;
+    display: inline-block;
+    padding-top: 0.2em;
+    padding-right: 0.05em;
+    padding-bottom: 0.1em;
+    overflow: hidden;
+}
+
+.ml6 .letter {
+    display: inline-block;
+    line-height: 1em;
+}
+.wrapper-paper {
+    display: flex;
+    justify-content: center;
+    min-height: 300px;
+    z-index: 1;
+}
+.ml11 {
+    font-weight: 700;
+    font-size: 1.5em;
+    padding-top: 120px;
+    font-family: 'Marck Script', cursive;
+}
+
+.ml11 .text-wrapper {
+    position: relative;
+    display: inline-block;
+    padding-top: 0.1em;
+    padding-right: 0.05em;
+    padding-bottom: 0.15em;
+}
+
+.ml11 .line {
+    opacity: 0;
+    position: absolute;
+    left: 0;
+    height: 100%;
+    width: 3px;
+    background-color: #000;
+    transform-origin: 0 50%;
+}
+
+.ml11 .line1 {
+    top: 0;
+    left: 0;
+}
+
+.ml11 .letter {
+    display: inline-block;
+    line-height: 1em;
+}
+.wrapper-center {
+    min-height: 500px;
+    z-index: 10;
+}
+
+.ml7 {
+    position: relative;
+    font-weight: 900;
+    font-size: 2.25em;
+    font-family: 'Montserrat Alternates', sans-serif;
+    transform: rotate(10deg);
+    padding: 0 30px;
+    max-width: 370px;
+    margin-top: -195px;
+    margin-left: -75px;
+}
+.ml7 .text-wrapper {
+    position: relative;
+    display: inline-block;
+    padding-top: 0.2em;
+    padding-right: 0.05em;
+    padding-bottom: 0.1em;
+    overflow: hidden;
+}
+.ml7 .letter {
+    transform-origin: 0 100%;
+    display: inline-block;
+    line-height: 1em;
+}
+.ml1 {
+    font-weight: 700;
+    font-size: 2em;
+    font-family: 'Balsamiq Sans', cursive;
+    padding: 0 50px;
+    z-index: 10;
+    transform: rotate(2deg);
+    max-width: 370px;
+}
+.ml1 small {
+    font-size: 0.75em;
+}
+
+.ml1 .letter {
+    display: inline-block;
+    line-height: 1em;
+}
+
+.ml1 .text-wrapper {
+    position: relative;
+    display: inline-block;
+    padding-top: 0.1em;
+    padding-right: 0.05em;
+    padding-bottom: 0.15em;
+}
+
+.ml1 .line {
+    opacity: 0;
+    position: absolute;
+    left: 0;
+    height: 3px;
+    width: 100%;
+    background-color: #000;
+    transform-origin: 0 0;
+}
+
+.ml1 .line1 { top: 0; }
+.ml1 .line2 { bottom: 0; }
+.ml9 {
+    font-weight: 200;
+    font-size: 3.7em;
+    position: fixed;
+    top: 75px;
+    max-width: 400px;
+    font-family: 'Neucha', cursive;
+    transform: rotate(-7deg);
+}
+
+.ml9 .text-wrapper {
+    position: relative;
+    display: inline-block;
+    padding-top: 0.2em;
+    padding-right: 0.05em;
+    padding-bottom: 0.1em;
+    overflow: hidden;
+}
+
+.ml9 .letter {
+    transform-origin: 50% 100%;
+    display: inline-block;
+    line-height: 1em;
+}
+.paper-3 {
+    position: absolute;
+    top: -285px;
+}
+.paper-6 {
+    position: absolute;
+    bottom: 125px;
+    z-index: 8;
+}
+.paper-11 {
+    position: absolute;
+    bottom: -10px;
+    z-index: 12;
+}
+.ml16 {
+    padding: 40px 0;
+    font-weight: 700;
+    font-size: 2em;
+    text-transform: uppercase;
+    overflow: hidden;
+    max-width: 290px;
+    font-family: 'Balsamiq Sans', cursive;
+    transform: rotate(-7deg);
+    z-index: 25;
+    position: absolute;
+    bottom: 0;
+    top: -150px;
+}
+
+.ml16 .letter {
+    display: inline-block;
+    line-height: 1em;
+}
+.paper-10 {
+    position: fixed;
+    top: -50px;
+    padding-left: 32px;
+}
+.ml10 {
+    font-weight: 600;
+    font-size: 1.5em;
+    position: fixed;
+    top: 20px;
+    font-family: 'Cormorant Infant', serif;
+    transform: rotate(3deg);
+    max-width: 250px;
+}
+
+.ml10 .text-wrapper {
+    position: relative;
+    display: inline-block;
+    padding-top: 0.2em;
+    padding-right: 0.05em;
+    padding-bottom: 0.1em;
+    overflow: hidden;
+}
+
+.ml10 .letter {
+    display: inline-block;
+    line-height: 1em;
+    transform-origin: 0 0;
+}
+.ml4 {
+    position: absolute;
+    font-weight: 400;
+    font-size: 1.5em;
+    z-index: 15;
+    max-width: 350px;
+    font-family: 'Ruslan Display', cursive;
+    margin-left: -110px;
+    transform: rotate(5deg);
+    margin-top: -35px;
+}
+.ml4 .letters {
+    position: absolute;
+    margin: auto;
+    left: 0;
+    top: 0.3em;
+    right: 0;
+    opacity: 0;
+}

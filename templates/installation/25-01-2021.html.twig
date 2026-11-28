@@ -1,0 +1,414 @@
+{% extends 'layout.html.twig' %}
+{% block title %}{{ installation.description }}{% endblock %}
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('build/css/15-10-2020.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ asset('build/css/25-01-2021.css') }}" />
+    <link href="{{ asset('build/css/default.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('build/css/component.css') }}" rel="stylesheet" type="text/css" />
+    <script src="{{ asset('build/js/modernizr.custom.js') }}"></script>
+    <link rel="stylesheet" href="{{ asset('build/css/jquery.fancybox.min.css') }}">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:ital,wght@1,700&family=Pangolin&display=swap" rel="stylesheet">
+{% endblock %}
+
+
+{% block menu %}
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark pb-0" id="mainNav">
+        <div class="container-fluid">
+            <div class="col-1 d-none d-sm-none d-md-block">
+                <a href="{{ path('installation_show', {title: '24-12-2020'}) }}" title="Сочельник у МЭТЁлки">
+                    <button class="toggle-i toggle i toggle-left">
+                        <div class="cross">
+                            <div class="x"></div>
+                            <div class="y"></div>
+                        </div>
+                    </button>
+                </a>
+            </div>
+            <div class="col-md-10 col-12 text-center">
+                <a class="navbar-brand js-scroll-trigger" href="{{ path('homepage') }}">
+                    <span class="notranslate" translate="no">{{ "The «METLUG» Theatre - means we're from Lugansk City"|raw }}</span>
+                </a>
+            </div>
+            <div class="col-1 d-none d-sm-none d-md-block">
+                <a href="{{ path('installation_show', {title: '08-02-2021'}) }}" title="С Днём Рождения, МЭТЛУГ!">
+                    <button class="toggle i toggle-right">
+                        <div class="cross">
+                            <div class="x"></div>
+                            <div class="y"></div>
+                        </div>
+                    </button>
+                </a>
+            </div>
+        </div>
+    </nav>
+{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <div class="row">
+            <div class="col-2"></div>
+            <div class="col-8">
+                <div style="margin-bottom: 15px; margin-top: 7%; opacity: 0.85" class="embed-responsive embed-responsive-21by9">
+                    <iframe class="embed-responsive-item" src="https://www.youtube-nocookie.com/embed/9FBLFW_3kg0?showinfo=1&amp;modestbranding=1&amp;rel=0&amp;fs=1&amp;iv_load_policy=3" frameborder="0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 text-center" style="margin-top: 5%;">
+                <a style="color: white" href="{{ asset('src/img/Screenshot from 2021-01-25 19-50-34.png') }}" data-fancybox>
+                    <h3>А он играл - не доиграл. Киноактёр Владимир Семёнович Высоцкий.</h3>
+                </a>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6"></div>
+            <div class="col-3 text-right" style="margin-top: -5%">
+                <a href="https://www.youtube-nocookie.com/embed/qdAkLgo-q1Y?start=2682&end=2684&showinfo=1&modestbranding=1&rel=0&fs=1&iv_load_policy=3" class="video-img-bg" data-fancybox="images">
+                    <img style="position: absolute;width: 250px" src="{{ asset('src/img/cinema.png') }}" alt="">
+                </a>
+                <div class="imglist d-none">
+                    <a href="https://www.youtube-nocookie.com/embed/e7P3QbcI91U?start=5083&end=5171&showinfo=1&modestbranding=1&rel=0&fs=1&iv_load_policy=3" class="video-img-bg" data-fancybox="images">
+                    </a>
+                </div>
+                <div class="imglist d-none">
+                    <a href="https://www.youtube-nocookie.com/embed/aePYhB1VHfY?start=1470&end=1509&showinfo=1&modestbranding=1&rel=0&fs=1&iv_load_policy=3" class="video-img-bg" data-fancybox="images">
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <button style="position: fixed" id="toggle" class="toggle-i toggle i" data-toggle="modal" data-target="#commandModal" title="Добавить комментарий">
+        <div class="cross">
+            <div class="x"></div>
+            <div class="y"></div>
+        </div>
+    </button>
+    <!-- Modal -->
+    <div class="modal fade" id="commandModal" tabindex="-1" role="dialog" aria-labelledby="commandModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content" style="text-shadow: none">
+                <div class="modal-header text-muted text-left">
+                    <p>Как всегда, приглашаем вас, дорогие друзья, к участию в нашей инсталляции. Xотелось бы увидеть вашего В. Высоцкого.
+                        <br>
+                        Передайте координаты фрагментов самой впечатляющей роли в избранном фильме. И мы их опубликуем.
+                        <br><br>
+                        Предлагаем к просмотру - для вдохновения:
+                        <a href="https://www.youtube-nocookie.com/embed/qdAkLgo-q1Y?showinfo=1&modestbranding=1&rel=0&fs=1&iv_load_policy=3" class="video-img-bg" data-fancybox data-ratio="2">
+                            «Единственная» - 1975 год
+                        </a>
+                        <a href="https://www.youtube-nocookie.com/embed/28skxPwAvaM?showinfo=1&modestbranding=1&rel=0&fs=1&iv_load_policy=3" class="video-img-bg" data-fancybox data-ratio="2">
+                            «Короткие встречи» - 1967 год
+                        </a>
+                        <a href="https://www.youtube-nocookie.com/embed/5sAnp6p50LQ?showinfo=1&modestbranding=1&rel=0&fs=1&iv_load_policy=3" class="video-img-bg" data-fancybox data-ratio="2">
+                            «Я родом из детства» - 1966 год
+                        </a>
+                        <a href="https://www.youtube-nocookie.com/embed/HObBrTbSa40?showinfo=1&modestbranding=1&rel=0&fs=1&iv_load_policy=3" class="video-img-bg" data-fancybox data-ratio="2">
+                            «Интервенция» - 1967 год
+                        </a>
+                        <a href="https://www.youtube-nocookie.com/embed/RLwSgGffn4w?showinfo=1&modestbranding=1&rel=0&fs=1&iv_load_policy=3" class="video-img-bg" data-fancybox data-ratio="2">
+                            «Стряпуха» - 1965 год
+                        </a>
+                        <a href="https://www.youtube-nocookie.com/embed/rjDI-pX3JIQ?showinfo=1&modestbranding=1&rel=0&fs=1&iv_load_policy=3" class="video-img-bg" data-fancybox data-ratio="2">
+                            «Вертикаль» - 1967 год
+                        </a>
+                        <a href="https://www.youtube-nocookie.com/embed/O9ncpNMzhSs?showinfo=1&modestbranding=1&rel=0&fs=1&iv_load_policy=3" class="video-img-bg" data-fancybox data-ratio="2">
+                            «Маленькие трагедии» - 1979 год
+                        </a>
+                        <a href="https://www.youtube-nocookie.com/embed/juvYp71DBLc?showinfo=1&modestbranding=1&rel=0&fs=1&iv_load_policy=3" class="video-img-bg" data-fancybox data-ratio="2">
+                            «Хозяин тайги» - 1968 год
+                        </a>
+                        <a href="https://www.youtube-nocookie.com/embed/1X_r67WOb4Q?showinfo=1&modestbranding=1&rel=0&fs=1&iv_load_policy=3" class="video-img-bg" data-fancybox data-ratio="2">
+                            «Опасные гастроли» - 1969 год
+                        </a>
+                        <a href="https://www.youtube-nocookie.com/embed/Fwda8GnKvv8?showinfo=1&modestbranding=1&rel=0&fs=1&iv_load_policy=3" class="video-img-bg" data-fancybox data-ratio="2">
+                            «Место встречи изменить нельзя» - 1979 год
+                        </a>
+                        <a href="https://www.youtube-nocookie.com/embed/e7P3QbcI91U?showinfo=1&modestbranding=1&rel=0&fs=1&iv_load_policy=3" class="video-img-bg" data-fancybox data-ratio="2">
+                            «Служили два товарища» - 1968 год
+                        </a>
+                        <a href="https://www.youtube-nocookie.com/embed/99eU3-JO0TA?showinfo=1&modestbranding=1&rel=0&fs=1&iv_load_policy=3" class="video-img-bg" data-fancybox data-ratio="2">
+                            «Плохой хороший человек» - 1973 год
+                        </a>
+                        <a href="https://www.youtube-nocookie.com/embed/o1sCJzveBYU?showinfo=1&modestbranding=1&rel=0&fs=1&iv_load_policy=3" class="video-img-bg" data-fancybox data-ratio="2">
+                            «Бегство мистера Мак-Кинли» - 1975 год
+                        </a>
+                        <a href="https://www.youtube-nocookie.com/embed/jUqmDsqkjFw?showinfo=1&modestbranding=1&rel=0&fs=1&iv_load_policy=3" class="video-img-bg" data-fancybox data-ratio="2">
+                            «Увольнение на берег» - 1962 год
+                        </a>
+                        <a href="https://www.youtube-nocookie.com/embed/tAb-OtjcAf0?showinfo=1&modestbranding=1&rel=0&fs=1&iv_load_policy=3" class="video-img-bg" data-fancybox data-ratio="2">
+                            «Карьера Димы Горина» - 1961 год
+                        </a>
+                        <a href="https://www.youtube-nocookie.com/embed/_PxNkb5-YII?showinfo=1&modestbranding=1&rel=0&fs=1&iv_load_policy=3" class="video-img-bg" data-fancybox data-ratio="2">
+                            «Четвёртый» - 1972 год
+                        </a>
+                        <a href="https://www.youtube-nocookie.com/embed/R4Wdv1imaT4?showinfo=1&modestbranding=1&rel=0&fs=1&iv_load_policy=3" class="video-img-bg" data-fancybox data-ratio="2">
+                            «Белый взрыв» - 1969 год
+                        </a>
+                        <a href="https://www.youtube-nocookie.com/embed/PVbwIJ7oHnU?showinfo=1&modestbranding=1&rel=0&fs=1&iv_load_policy=3" class="video-img-bg" data-fancybox data-ratio="2">
+                            «713 просит посадку» - 1962 год
+                        </a>
+                        <a href="https://www.youtube-nocookie.com/embed/_bkceiMH2Rs?showinfo=1&modestbranding=1&rel=0&fs=1&iv_load_policy=3" class="video-img-bg" data-fancybox data-ratio="2">
+                            «Они вдвоем» - 1977 год
+                        </a>
+                        <a href="https://www.youtube-nocookie.com/embed/aePYhB1VHfY?showinfo=1&modestbranding=1&rel=0&fs=1&iv_load_policy=3" class="video-img-bg" data-fancybox data-ratio="2">
+                            «Сказ про то,как царь Пётр арапа женил!» - 1976 год
+                        </a>
+                        <br>
+                        С Днём Рождения, <br>
+                        Владимир Семёнович!</p>
+                </div>
+                                {% if app.user %}
+                                    {{ form_start(form) }}
+                                    <div class="modal-header text-muted">
+                                        <h5 class="modal-title" id="exampleModalLongTitle">{{ app.user }}</h5>
+                                    </div>
+                                    <div class="modal-body">
+                                        <div class="d-none">{{ form_row(form.username) }}</div>
+                                        {{ form_row(form.text) }}
+
+                                        <div class="d-none" style="font-size: 20px">{{ form_row(form.mediaLink) }}</div>
+                                        <div class="d-none">{{ form_row(form.type) }}</div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <div class="col-6 pr-0">
+
+                                        </div>
+                                        <div class="col-6 pl-0 pr-0">
+                                            <button type="submit" class="col-12 btn btn-secondary" style="height: auto">Оставить Комментарий</button>
+                                        </div>
+                                    </div>
+                                    {{ form_end(form) }}
+                                {% else %}
+                                    {{ form_start(form) }}
+                                    <div class="modal-body" >
+                                        {{ form_widget(form.username) }}
+                                        <hr>
+                                        <div class="">{{ form_row(form.text) }}</div>
+                                        <div class="custom-file d-none">
+                                            {{ form_row(form.mediaLink) }}
+                                        </div>
+                                        <div   class="d-none" style="font-size: 20px">{{ form_row(form.type) }}</div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <div class="col-6 pr-0">
+                                            <a class="btn btn-primary" href="{{ path('connect_google_start') }}"><i class="fab fa-google"></i><span style="margin-left: 15px;font-weight: bold;">Bойти в Google</span></a>
+                                        </div>
+                                        <div class="col-6 pl-0 pr-0">
+                                            <button type="submit" class="col-12 btn btn-secondary" style="height: auto">Оставить Комментарий</button>
+                                        </div>
+                                    </div>
+                                    {{ form_end(form) }}
+                                {% endif %}
+                <div class="col-md-12 col-sm-12">
+                    <div class="comments-list">
+                        {% for comment in comments %}
+                            {% if comment.user %}
+                                {% set avatar = comment.user.avatar %}
+                                {% set user = comment.user %}
+                            {% else %}
+                                {% set avatar = asset('src/img/logo.jpg') %}
+                                {% set user = comment.username %}
+                            {% endif %}
+                            <div class="col-sm-12 text-muted">
+                                <div class="media">
+                                    <div class="media-body text-left">
+                                        <h4 class="media-heading user_name"><img style="width: 40px" class="rounded-circle" src="{{ avatar }}" alt=""> {{ user }}</h4>
+                                            {{ comment.text|raw }}
+                                        {% if comment.type == 'video' %}
+                                            <div class="embed-responsive embed-responsive-16by9">
+                                                <iframe class="embed-responsive-item" src="{{ comment.mediaLink }}" frameborder="0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                                            </div>
+                                        {% endif %}
+                                        {% if comment.type == 'audio' %}
+                                            <audio  controlsList="nodownload" controls style="z-index: 150;width: 100%">
+                                                <source src="{{ comment.mediaLink }}" type="audio/mpeg">
+                                                Your browser does not support the audio element.
+                                            </audio>
+                                        {% endif %}
+                                        {% if comment.type == 'image' and comment.mediaLink %}
+                                            <div class="col-12" >
+                                                <img width="300px" height="300px" src="{{ comment.mediaLink }}" alt="{{ installation.description }}">
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                    <div class="text-right">
+                                        <p><small>{{ comment.createdAt|date('Y-m-d H:i') }}</small></p>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <div class="modal-footer">
+                        <div class="col-12 pr-0 text-center">
+                            <a href="#" class="close" style="display: contents" data-dismiss="modal" aria-label="Close">
+                                <i class="fa fa-times" style="color: red"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+            {% block footer %}
+                <footer class="footer" style="color: white;z-index: 200;position: fixed;/* max-width: 100%; */width: 100%;bottom: 0;">
+                    <div class="container">
+                        <div class="row align-items-center">
+                            <div class="col-md-1 col-sm-1">
+{#                                <ul class="list-inline social-buttons">#}
+{#                                    <li class="list-inline-item">#}
+{#                                        <a href="https://www.youtube.com/channel/UCiq3o9MMI6CsE7Tug1AY5Ew/videos" title="Youtube Театр МЭТЛУГ" target="_blank">#}
+{#                                            <i class="fab fa-youtube"></i>#}
+{#                                        </a>#}
+{#                                    </li>#}
+{#                                </ul>#}
+                            </div>
+                            <div class="col-md-3 col-sm-8">
+                                <span class="copyright"> &copy; МЭТЛУГ 1995-{{"now"|date("Y")}}</span>
+                            </div>
+                            <div class="col-md-8 col-sm-12">
+                                <p class="text-center" style="color: white;font-size: 7px;position: absolute;">* Нецензурные, экстремистские и несоответствующие общечеловеческой морали высказывания будут немедленно удалены.</p>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+            {% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        {% if modalShow is defined and modalShow is not null %}
+        $('#commandModal').modal('show')
+        {% endif %}
+        // Add the following code if you want the name of the file appear on select
+        $(".custom-file-input").on("change", function() {
+            var fileName = $(this).val().split("\\").pop();
+            $(this).siblings(".custom-file-label").addClass("selected").html(fileName);
+        });
+
+        // Hide browser menu.
+        (function() {
+            setTimeout(function(){window.scrollTo(0,0);},0);
+        })();
+
+        var x = document.getElementById("ny_l");
+        var z = document.getElementById("ny_c");
+        let isXPlay = 0;
+        let isYPlay = 0;
+        let isZPlay = 0;
+        $('#leftAudio, #rightAudio, #centerAudio').hover(function () {
+            $('.h_b').animate(
+                {
+                    opacity: 0.85
+                }, 1000
+            )
+        }, function () {
+            $('.h_b').animate(
+                {
+                    opacity: 0
+                }, 1000
+            )
+        })
+
+        $('#leftAudio').on('click', function () {
+            if (isXPlay) {
+                x.pause()
+                isXPlay = 0
+            } else {
+                x.play()
+                isXPlay = 1
+            }
+        })
+
+        $('#centerAudio').on('click', function () {
+            if (isZPlay) {
+                z.pause()
+                isZPlay = 0
+            } else {
+                z.play()
+                isZPlay = 1
+            }
+        })
+
+        var y = document.getElementById("ny_r");
+
+        $('#rightAudio').on('click', function () {
+            if (isYPlay) {
+                y.pause()
+                isYPlay = 0
+            } else {
+                y.play()
+                isYPlay = 1
+            }
+        })
+        $('#elka, .md-trigger').hover(function () {
+            $(this).css('filter', 'drop-shadow(10px 1px 10px rgba(100,0,0,0.5))')
+        }, function () {
+
+            $(this).css('filter', 'none')
+        })
+        // Template for custom "info" button
+        $.fancybox.defaults.btnTpl.info = '<button data-fancybox-info class="fancybox-button fancybox-button--info" title="Show caption">&#x25cf;&#x25cf;&#x25cf;</button>';
+
+        // Initialise fancybox with custom settings
+        $('[data-fancybox="images"]').fancybox({
+            preventCaptionOverlap : false,
+            infobar: false,
+
+            // Disable idle
+            idleTime : 0,
+
+            // Display only these two buttons
+            buttons : [
+                'info', 'close'
+            ],
+
+            // Custom caption content
+            caption : function( instance, obj ) {
+                return '<div><p class="fancy-nav"><a data-fancybox-prev title="Previous" tabindex="1">&lsaquo;</a> <a data-fancybox-next title="Next" tabindex="2">&rsaquo;</a> &nbsp; <span data-fancybox-index></span> of <span data-fancybox-count></span> images</p>' + $(this).find('.caption').html() + '</div>';
+            },
+
+            onInit: function(instance) {
+
+                // Toggle caption on tap
+                instance.$refs.container.on('touchstart', '[data-fancybox-info]', function(e) {
+                    e.stopPropagation();
+                    e.preventDefault();
+
+                    instance.$refs.container.toggleClass('fancybox-vertical-caption');
+                });
+
+                // Display caption on button hover
+                instance.$refs.container.on('mouseenter', '[data-fancybox-info]', function(e) {
+                    instance.$refs.container.addClass('fancybox-vertical-caption');
+
+                    // Hide caption when mouse leaves caption area
+                    instance.$refs.caption.one('mouseleave', function(e) {
+                        instance.$refs.container.removeClass('fancybox-vertical-caption');
+                    });
+
+                });
+
+            }
+
+        });
+    </script>
+    <!-- classie.js by @desandro: https://github.com/desandro/classie -->
+    <script src="{{ asset('build/js/classie.js') }}"></script>
+    <script src="{{ asset('build/js/modalEffects.js') }}"></script>
+
+    <!-- for the blur effect -->
+    <!-- by @derSchepp https://github.com/Schepp/CSS-Filters-Polyfill -->
+    <script>
+        // this is important for IEs
+        var polyfilter_scriptpath = '/js/';
+    </script>
+    <script src="{{ asset('build/js/cssParser.js') }}"></script>
+{#    <script src="{{ asset('build/js/css-filters-polyfill.js') }}"></script>#}
+{#    <script src="{{ asset('build/js/jquery.fancybox.min.js') }}"></script>#}
+{% endblock %}

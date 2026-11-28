@@ -1,0 +1,44 @@
+/*
+ * Base structure
+ */
+/* indie-flower-regular - latin */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat+Alternates:ital,wght@1,600;1,700&family=Cormorant+Infant:ital,wght@1,600&family=Bellota:ital,wght@1,700&family=Balsamiq+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ruslan+Display&family=Caveat:wght@400;700&family=Marck+Script&family=Neucha&display=swap');
+
+
+header.masthead {
+    text-align: center;
+    color: white;
+    background-image: url("../img/152965441_4709286_kyrehin_sergei.jpg");
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+    background-position: center center;
+    background-size: cover;
+    padding-top: 17rem;
+    padding-bottom: 12.5rem;
+}
+
+.slider {
+    margin: 0 25px 30px;
+    text-align: center;
+}
+.slick-wrapper {
+    background-color: #000;
+    margin-top: 25px;
+    padding: 0 5px;
+}
+#icon-sound {
+    position: fixed;
+    top: 5px;
+    right: 20px;
+    color: #fed136;
+    background-color: #000;
+    padding: 11px 14px;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0,0,0,.25);
+    z-index: 2000;
+    opacity: .85;
+}
+#icon-sound:hover {
+    color: #fed136;
+    background-color: white;
+}

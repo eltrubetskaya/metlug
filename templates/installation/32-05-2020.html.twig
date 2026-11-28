@@ -1,0 +1,72 @@
+{% extends 'layout.html.twig' %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link href="{{ asset('build/css/32-05-2020.css') }}" rel="stylesheet" type="text/css" />
+{% endblock %}
+
+{% block content %}
+{#    <div id="icon-plus" data-toggle="modal" data-target="#commandModal">#}
+{#        <i class="fas fa-plus fa-2x"></i>#}
+{#    </div>#}
+    <div id="icon-bucket">
+        <img width="200px" src="{{ asset('build/img/pngwing.png') }}" alt="">
+    </div>
+    <!-- Header -->
+    <header class="masthead">
+        <div class="container">
+            <div class="intro-text">
+                <div class="row">
+                    <div class="col-lg-6">
+                            <img width="30%" class="img-fluid" src="{{ asset('build/img/logo_2.png') }}" alt="">
+                        <div class="col-12 header-in">
+                            <h1>Угол плача <br> или <br> Угол Перед Лицом Мира</h1>
+                        </div>
+                        <div class="col-12" style="height: 30px"></div>
+                        <h4 class="col-12">
+                            <audio controls autoplay id="playAudio" style="z-index: 10;opacity: 0.75;">
+                                <source src="{{ asset('audio/Алексей Рыбников - Вальс.mp3') }}" type="audio/mpeg">
+                                Your browser does not support the audio element.
+                            </audio>
+                        </h4>
+                        <div class="col-12 header-in left-title">
+                            <h5 class="text-left">
+                                <img width="40px" src="{{ asset('build/img/culbaba.png') }}" alt=""> По сложившейся
+                                <a style="text-shadow: 0px 1px #000;" target="_blank" href="{{ path('category_show', {'title': '32-may'}) }}">МЭТЛУГовской традиции</a> сегодня, 32 мая, встречаемся "у памятного места " и возлагаем одуванчики!
+                                <br> <br>
+                                <img width="40px" src="{{ asset('build/img/culbaba.png') }}" alt=""> Приветствуем и поздравляем тебя, тебя и тебя, наш благосклонный зритель, он же друг, соратник и единомышленник! Эту инсталляцию мы создадим вместе! Именно поэтому твоё талантливое, умное, красивое послание Перед Лицом Мира*  будет очень важным для нас. Чтобы "возложить свой одуванчик" таким образом, нажми на +, подпишись на рассылку и оставь послание. Теперь ты увидишь, как будет развиваться инсталляция! Оставить послание ты можешь в любой момент до следующей инсталляции - 9.07.2020 - д/п Сергея Курехина.
+                                <br><br>
+                                <img width="40px" src="{{ asset('build/img/culbaba.png') }}" alt=""> Дуй к нам со своим одуванчиком... и ...Будьмо!
+                            </h5>
+                        </div>
+                        <div class="col-12">
+                            {{ render(controller('App\\Controller\\CommentController::index', {'installationId': installation.id})) }}
+                        </div>
+                    </div>
+                    <div class="col-lg-1"></div>
+                    <div class="col-lg-5 header-in right-title " style="height: 100vh;">
+                        <h5 class="text-left">
+                            <img width="40px" src="{{ asset('build/img/culbaba.png') }}" alt=""> По сложившейся <a style="text-shadow: 0 1px #000;" target="_blank" href="{{ path('category_show', {'title': '32-may'}) }}">МЭТЛУГовской традиции</a> сегодня, 32 мая, встречаемся "у памятного места " и возлагаем одуванчики!
+                            <br> <br>
+                            <img width="40px" src="{{ asset('build/img/culbaba.png') }}" alt=""> Приветствуем и поздравляем тебя, тебя и тебя, наш благосклонный зритель, он же друг, соратник и единомышленник! Эту инсталляцию мы создадим вместе! Именно поэтому твоё талантливое, умное, красивое послание Перед Лицом Мира*  будет очень важным для нас. Чтобы "возложить свой одуванчик" таким образом, нажми на +, подпишись на рассылку и оставь послание. Теперь ты увидишь, как будет развиваться инсталляция! Оставить послание ты можешь в любой момент до следующей инсталляции - 9.07.2020 - д/п Сергея Курехина.
+                            <br><br>
+                            <img width="40px" src="{{ asset('build/img/culbaba.png') }}" alt=""> Дуй к нам со своим одуванчиком... и ...Будьмо!
+                        </h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    {{ render(controller('App\\Controller\\CommentController::new', {'installationId': installation.id})) }}
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+
+    <script>
+        {#if ({{ modalShow }}) {#}
+        {#    $('#commandModal').modal('show')#}
+        {#}#}
+        document.getElementById("playAudio").volume = 0.1;
+    </script>
+{% endblock %}

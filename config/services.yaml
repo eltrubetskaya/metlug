@@ -4,6 +4,7 @@
 # Put parameters here that don't need to change on each machine where the app is deployed
 # https://symfony.com/doc/current/best_practices/configuration.html#application-related-configuration
 parameters:
+    upload_directory: '%kernel.project_dir%/var/cache/upload/'
 
 services:
     # default configuration for services in *this* file
@@ -25,3 +26,22 @@ services:
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
+
+    App\Command\SendInstallationEmailCommand:
+        arguments:
+        - '@router'
+        - '@doctrine'
+        - '@App\Service\MailService'
+        tags:
+        - { name: console.command }
+
+    App\Service\MailService:
+        arguments:
+        - "@session"
+        - "@mailer"
+        - "%env(MAILER_FROM)%"
+        - "@twig"
+
+    App\Service\UploadService:
+        arguments:
+        - "%env(FILE_STACK_API_KEY)%"

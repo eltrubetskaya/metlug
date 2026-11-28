@@ -1,0 +1,97 @@
+/*
+ * Base structure
+ */
+/* indie-flower-regular - latin */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat+Alternates:ital,wght@1,600;1,700&family=Cormorant+Infant:ital,wght@1,600&family=Bellota:ital,wght@1,700&family=Balsamiq+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ruslan+Display&family=Caveat:wght@400;700&family=Marck+Script&family=Neucha&display=swap');
+
+html,
+    body {
+    color: #000;
+    text-align: center;
+    margin: 0;
+}
+#icon-plus {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    color: white;
+    background-color: #fed136;
+    padding: 20px 24px;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0,0,0,.25);
+    z-index: 1000;
+    opacity: .85;
+}
+#icon-plus:hover {
+     color: #fed136;
+     background-color: white;
+ }
+#installation h1, #installation img{
+    font-family: 'Balsamiq Sans', cursive;
+    text-shadow: 1px 1px #d3d3d3;
+    font-size: 2rem;
+}
+#installation h6{
+    font-family: 'Balsamiq Sans', cursive;
+    text-shadow: 1px 1px #d3d3d3;
+    font-size: 1.1rem;
+    margin-left: 5%;
+    position: fixed;
+}
+.comments-list {
+    font-family: 'Balsamiq Sans', cursive;
+    font-weight: 700;
+    color: #000;
+    margin-top: 50px;
+}
+.header-in h1 {
+    font-family: 'Balsamiq Sans', cursive;
+    color: black;
+    text-shadow: 1px 1px #d3d3d3;
+}
+.header-in h5 {
+    font-family: 'Balsamiq Sans', cursive;
+    color: black;
+    background-color: rgba(255,255,255,0.5);
+    padding: 15px;
+    border-radius: 15px;
+}
+.media {
+    background-color: rgba(255,255,255,0.5);
+    padding: 15px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+.media-heading img {
+    margin-right: 15px;
+}
+
+@media only screen and (min-width: 768px) {
+    .right-title {
+        display: block;
+    }
+    .left-title {
+        display: none;
+    }
+    #icon-bucket {
+        position: fixed;
+        bottom: -20px;
+        left: 50%;
+        z-index: 1000;
+    }
+}
+
+@media only screen and (max-width: 768px) {
+    .right-title {
+        display: none;
+    }
+    .left-title {
+        display: block;
+    }
+    #icon-bucket {
+        position: fixed;
+        bottom: -20px;
+        left: 0;
+        z-index: 1000;
+    }
+}

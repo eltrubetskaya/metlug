@@ -1,0 +1,577 @@
+{% extends 'layout.html.twig' %}
+{% block title %}Александр Грин. Фантазийное видение.{% endblock %}
+{% block stylesheets %}
+    {{ parent() }}
+    <link href="{{ asset('build/css/23-08-2020.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('build/css/main.css') }}" rel="stylesheet" type="text/css" />
+{% endblock %}
+
+{% block menu %}
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+        <div class="container-fluid">
+            <div class="col-1 d-none d-sm-none d-md-block">
+                <a href="{{ path('installation_show', {title: '25-07-2020'}) }}" title="Высоцкий В.С.">
+                    <button class="toggle-i toggle i toggle-left">
+                        <div class="cross">
+                            <div class="x"></div>
+                            <div class="y"></div>
+                        </div>
+                    </button>
+                </a>
+            </div>
+            <div class="col-md-10 col-12 pl-0">
+                <a class="navbar-brand js-scroll-trigger" href="{{ path('homepage') }}">The «METLUG» Theatre - means we're from Lugansk City</a>
+            </div>
+            <div class="col-1 d-none d-sm-none d-md-block">
+                <a href="{{ path('installation_show', {title: 'warehouse-of-destroyed-time'}) }}" title="Склад разрушенного времени">
+                    <button class="toggle i toggle-right">
+                            <div class="cross">
+                                <div class="x"></div>
+                                <div class="y"></div>
+                            </div>
+                    </button>
+                </a>
+            </div>
+        </div>
+    </nav>
+{% endblock %}
+
+{% block content %}
+
+    <div id="container" class="wrapper">
+        <ul id="scene" class="scene unselectable"
+            data-friction-x="0.1"
+            data-friction-y="0.1"
+            data-scalar-x="25"
+            data-scalar-y="15">
+            <li class="layer" data-depth="0.00"></li>
+            <li class="layer" data-depth="0.10"><div class="background"></div></li>
+            <li class="layer" data-depth="0.10"><div class="background-y"></div></li>
+            <li class="layer" data-depth="0.20">
+                <h6 class="title">Александр Грин. <br><em> Фантазийное видение.</em></h6>
+            </li>
+            <li class="layer" data-depth="0.10"><div class="light orange b phase-4"></div></li>
+            <li class="layer" data-depth="0.10"><div class="light purple c phase-5"></div></li>
+            <li class="layer" data-depth="0.10"><div class="light orange d phase-3"></div></li>
+            <li class="layer" data-depth="0.30"><div class="wave paint depth-30"></div></li>
+
+            <li class="layer" data-depth="0.60">
+                <a href="{{ installation.videoLink }}"><div class="lighthouse depth-60"></div></a>
+            </li>
+            <li class="layer" data-depth="0.90">
+                <div class="wave paint depth-90"></div>
+            </li>
+            <li class="layer" data-depth="0.40"><div class="wave plain depth-40"></div></li>
+{#            <li class="layer" data-depth="0.15">#}
+{#                <ul class="rope depth-10">#}
+{#                    <li><img src="{{ asset('src/paralax/images/rope.png') }}" alt="Rope"></li>#}
+{#                    <li class="hanger position-2">#}
+{#                        <a href="#"><div class="board cloud-2 swing-1"></div></a>#}
+{#                    </li>#}
+{#                    <li class="hanger position-4">#}
+{#                        <a href="#"><div class="board cloud-1 swing-3"></div></a>#}
+{#                    </li>#}
+{#                    <li class="hanger position-8">#}
+{#                        <a href="#"><div class="board birds swing-5"></div></a>#}
+{#                    </li>#}
+{#                </ul>#}
+{#            </li>#}
+            <li class="layer" data-depth="0.50"><div class="wave paint depth-50"></div></li>
+            <li class="layer" data-depth="0.60"><div class="wave plain depth-60"></div></li>
+            <li class="layer" data-depth="0.80"><div class="wave plain depth-80"></div></li>
+            <li class="layer" data-depth="0.70">
+                <div class="light ship swing-3"></div>
+            </li>
+
+            <li class="layer" data-depth="0.90">
+                <div class="wave paint depth-90">
+                    <div class="light ship swing-3" touchstart="showImg()" touchend="hideImg()" onmousedown="showImg()" onmouseup="hideImg()" style="cursor:pointer;background: none">
+
+                        <img class="img-5" src="{{ asset('src/img/a-5.png') }}" alt="">
+                        <img class="img-1" src="{{ asset('src/img/asol-1.png') }}" alt="Ассоль">
+                        <img class="img-2" src="{{ asset('src/img/longren.png') }}" alt="Ассоль">
+                        <img class="img-3" src="{{ asset('src/img/asol-3.png') }}" alt="Ассоль">
+                        <img class="img-4" src="{{ asset('src/img/a-14.png') }}" alt="Ассоль">
+                        <img class="img-6" src="{{ asset('src/img/a-6.png') }}" alt="">
+                        <img class="img-7" src="{{ asset('src/img/a-7.png') }}" alt="">
+                        <img class="img-8" src="{{ asset('src/img/a-8.png') }}" alt="">
+                        <img class="img-9" src="{{ asset('src/img/a-9.png') }}" alt="">
+                        <img class="img-10" src="{{ asset('src/img/a-10.png') }}" alt="">
+                        <img class="img-11" src="{{ asset('src/img/a-11.png') }}" alt="">
+                        <img class="img-12" src="{{ asset('src/img/a-12.png') }}" alt="">
+                        <img class="img-13" src="{{ asset('src/img/a-13.png') }}" alt="">
+                        <img class="img-15" src="{{ asset('src/img/a-15.png') }}" alt="">
+                        <img class="img-16" src="{{ asset('src/img/a-16.png') }}" alt="">
+                    </div>
+                </div>
+            </li>
+            {#<li class="layer"  style="height: 200px" data-depth="0.30">#}
+                {#<ul class="rope depth-30">#}
+                    {#<li><img src="{{ asset('src/paralax/images/rope.png') }}" alt="Rope"></li>#}
+                    {#<li class="hanger position-1">#}
+                        {#<div class="board cloud-1 swing-3"></div>#}
+                    {#</li>#}
+                    {#<li class="hanger position-5">#}
+                        {#<div class="board cloud-4 swing-1"></div>#}
+                    {#</li>#}
+                {#</ul>#}
+            {#</li>#}
+            <li class="layer"  style="height: 200px" data-depth="0.60">
+                <ul class="rope depth-60">
+                    <li><img src="{{ asset('src/paralax/images/rope.png') }}" alt="Rope"></li>
+                    <li class="hanger position-2">
+                        <a href="#" onclick="showDetailsCloud('#grin')">
+                            <div class="board grin swing-4"></div>
+                        </a>
+                    </li>
+                    <li class="hanger position-3">
+                        <a href="#" onclick="showDetailsCloud('#bird-revert')">
+                            <div class="board birds swing-5"></div>
+                        </a>
+                    </li>
+                    <li class="hanger position-4">
+                        <a href="#" onclick="showDetailsCloud('#cloud-2')">
+                            <div class="board cloud-1 swing-3"></div>
+                        </a>
+                    </li>
+                    <li class="hanger position-5">
+                        <a href="#" onclick="showDetailsCloud('#cloud-1')">
+                            <div class="board cloud-2 swing-2"></div>
+                        </a>
+                    </li>
+                    <li class="hanger position-6">
+                        <a href="#" onclick="showDetailsCloud('#cloud-4')">
+                            <div class="board cloud-3 swing-4"></div>
+                        </a>
+                    </li>
+                    <li class="hanger position-7">
+                        <a href="#" onclick="showDetailsCloud('#cloud-3')">
+                            <div class="board birds-revert swing-4"></div>
+                        </a>
+                    </li>
+                    <li class="hanger position-8">
+                        <a href="#" onclick="showDetailsCloud('#grin-revert')">
+                            <div class="board grin-revert swing-4"></div>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+            <li data-depth="0.60" style="height: 200px; bottom: 0;">
+                <a href="{{ installation.videoLink }}" target="_blank"><div style="background: none; margin: 0 60px" class="lighthouse depth-60"></div></a>
+            </li>
+        </ul>
+        <div id="cloud-1" class="wrapper about hide accelerate d-none">
+            <div class="cell accelerate">
+                <div class="cables center accelerate">
+                    <div class="panel accelerate">
+                        <div class="embed-responsive embed-responsive-16by9">
+                            <iframe class="embed-responsive-item" src="https://www.youtube-nocookie.com/embed/tpvy0jRPTLc?showinfo=1&modestbranding=1&rel=0&fs=0&iv_load_policy=3" frameborder="0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <ul class="links">
+                            <li style="width: 100%">
+                                <a href="#" onclick="hideDetailsCloud('#cloud-1')" title="Close">
+                                    <i class="fa fa-times"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="cloud-2" class="wrapper about hide accelerate d-none">
+            <div class="cell accelerate">
+                <div class="cables center accelerate">
+                    <div class="panel accelerate">
+                        <div class="embed-responsive embed-responsive-16by9">
+                            <iframe class="embed-responsive-item" src="https://www.youtube-nocookie.com/embed/dor78R0m6YU?showinfo=1&modestbranding=1&rel=0&fs=0&iv_load_policy=3" frameborder="0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <ul class="links">
+                            <li style="width: 100%">
+                                <a href="#" onclick="hideDetailsCloud('#cloud-2')" title="Close">
+                                    <i class="fa fa-times"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="grin-revert" class="wrapper about hide accelerate d-none">
+            <div class="cell accelerate">
+                <div class="cables center accelerate">
+                    <div class="panel accelerate">
+                        <div class="embed-responsive embed-responsive-16by9">
+                            <iframe class="embed-responsive-item" src="https://www.youtube-nocookie.com/embed/45GmCGggmbI?showinfo=1&modestbranding=1&rel=0&fs=0&iv_load_policy=3" frameborder="0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <ul class="links">
+                            <li style="width: 100%">
+                                <a href="#" onclick="hideDetailsCloud('#grin-revert')" title="Close">
+                                    <i class="fa fa-times"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="cloud-3" class="wrapper about hide accelerate d-none">
+            <div class="cell accelerate">
+                <div class="cables center accelerate">
+                    <div class="panel accelerate">
+                        <div class="embed-responsive embed-responsive-16by9">
+                            <iframe class="embed-responsive-item" src="https://www.youtube-nocookie.com/embed/Q4S0Jo8K3p0?showinfo=1&modestbranding=1&rel=0&fs=0&iv_load_policy=3" frameborder="0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <ul class="links">
+                            <li style="width: 100%">
+                                <a href="#" onclick="hideDetailsCloud('#cloud-3')" title="Close">
+                                    <i class="fa fa-times"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="cloud-4" class="wrapper about hide accelerate d-none">
+            <div class="cell accelerate">
+                <div class="cables center accelerate">
+                    <div class="panel accelerate">
+                        <div class="embed-responsive embed-responsive-16by9">
+                            <iframe class="cloud-4 embed-responsive-item" src="https://www.youtube-nocookie.com/embed/ByZ3ZhpB_Zw?showinfo=1&modestbranding=1&rel=0&fs=0&iv_load_policy=3" frameborder="0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <ul class="links">
+                            <li style="width: 100%">
+                                <a href="#" onclick="hideDetailsCloud('#cloud-4')" title="Close">
+                                    <i class="fa fa-times"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="bird-revert" class="wrapper about hide accelerate d-none">
+            <div class="cell accelerate">
+                <div class="cables center accelerate">
+                    <div class="panel accelerate">
+                        <div class="embed-responsive embed-responsive-16by9">
+                            <iframe class="cloud-4 embed-responsive-item" src="https://www.youtube-nocookie.com/embed/WU0AccoQuw8?showinfo=1&modestbranding=1&rel=0&fs=0&iv_load_policy=3" frameborder="0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <ul class="links">
+                            <li style="width: 100%">
+                                <a href="#" onclick="hideDetailsCloud('#bird-revert')" title="Close">
+                                    <i class="fa fa-times"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="marquee-wrapper d-none d-sm-none d-md-block d-sm-12">
+        <p class="marquee">Алые паруса,Блистающий мир,Золотая цепь,Сокровище африканских гор,Бегущая по волнам,Джесси и Моргиана,Дорога никуда,Автобиографическая повесть,В Италию,Заслуга рядового Пантелеева,Слон и Моська,Апельсины,Кирпич и музыка (Столкновение),Любимый,Марат,На бирже,На досуге,Ночь,Случай,Горбун,Гость,Ерошка,Игрушка,Капитан,Карантин,Лебедь,Маленький комитет,Мат в три хода,Наказание,«Она» (Игра света),Рука,Телеграфист из Медянского бора,Третий этаж,Трюм и палуба,Убийца,Человек, который плачет,Барка на Зелёном канале,Воздушный корабль,Дача большого озера,Кошмар,Маленький заговор,Маньяк,Ночлег,Окно в лесу,Остров Рено,По брачному объявлению,Происшествие в улице Пса,Рай,Циклон в равнине Дождей,Штурман «Четырёх ветров»,В разливе,В снегу,Возвращение «Чайки»,Дуэль,Имение Хонса,История одного убийства,Колония Ланфиер,Малинник Якобсона,На острове,На склоне холмов,Находка,Пасха на пароходе,Пороховой погреб,Пролив Бурь,Рассказ Бирка,Река,Смерть Ромелинка,Тайна леса,Ящик с мылом,Лесная драма,Лунный свет,Позорный столб,Система мнемоники Атлея,Слова,Гостиница Вечерних огней,Жизнь Гнора,Зимняя сказка,Из памятной книги сыщика,Ксения Турпанова,Лужа Бородатой Свиньи,Пассажир Пыжиков,Проходной двор,Рассказ о странной судьбе,Синий каскад Теллури,Трагедия плоскогорья Суан,Тяжёлый воздух,Четвёртый за всех,Авантюра,Балкон,Всадник без головы,Глухая тропа,Гранька и его сын,Далёкий путь,Дьявол Оранжевых вод,Жизнеописания великих людей (Маленькие могилы),Зурбаганский стрелок,История Таурена,На склоне холмов,Наивный Туссалетто,Новый цирк,Племя Сиург,Последние минуты Рябинина,Продавец счастья,Сладкий яд города,Табу,Таинственный лес,Тихие будни,Три похождения Эхмы,Человек с человеком,Без публики,Забытое,Загадка предвиденной смерти,Земля и вода,И для меня придёт весна,Как силач Рыжий Джон боролся с королём,Легенды войны,Мёртвые за живых,На волоске,Один из многих,Повесть, оконченная благодаря пуле,Поединок,Покаянная рукопись,Происшествия в квартире г-жи Сериз,Редкий фотографический аппарат,Совесть заговорила,Страдалец,Странное происшествие на маскараде,Судьба, взятая за рога,Три брата,Урбан Грац принимает гостей,Чёрный хрусталь сипая,Эпизод при взятии форта «Циклоп»,Авиатор-лунатик,Акула,Алмазы,Армянин Тинтос,Атака,Баталист Шуан,Без вести пропавший,Битва в воздухе,Блондинка,Бой быков,Бой на штыках,Борьба с пулемётом,Вечная пуля,Взрыв будильника,Возвращённый ад,Волшебный экран,Выдумка Эпитрима,Гарем Хаки-бея,Голос и звуки,Два брата,Двойник Плереза,Дело с белой птицей, или Белая птица и разрушенный костёл,Дикая мельница,Друг человека,Железная птица,Жёлтый город,Зверь Рошфора,Золотой пруд,Игра,Игрушки,Интересная фотография,Искатель приключений,Капитан Дюк (Капитан),Качающаяся скала,Кинжал и маска,Кошмарный случай,Леаль у себя дома,Летающий дож,Медведь и немец,Медвежья охота,Морской бой,На американских горах,Над бездной,Наследство Пик-Мика,Непробиваемый панцирь,Ночная прогулка,Ночью,Ночью и днём,Опасный прыжок,Оригинальный шпион,Остров,Охота в воздухе,Охота на Марбруна,Охота на хулигана,Охотник за минами,Пляска смерти,Подаренная жизнь (Игрок),Поединок предводителей,Предсмертная записка,Происшествие с часовым,Птица Кам-Бу,Путь,Пятнадцатое июля,Разведчик,Ревность и шпага,Роковое место,Рука женщины,Рыцарь Мальяр,Свадьба Маши,Серьёзный пленник,Сила слова,Синий волчок,Слово-убийца,Смерть Аламбера,Спокойная душа,Странное оружие,Страшная посылка,Страшная тайна автомобиля,Судьба первого взвода,Тайна лунной ночи,Там или там,Три встречи,Три пули,Убийство в рыбной лавке,Убийство романтика,Удушливый газ,Ужасное зрение,Хозяин из Лодзи,Чёрные цветы,Чёрный роман,Чёрный хутор,Чудесный провал,Большое счастье маленького борца,Весёлая бабочка,Вокруг света,Воскресение Пьера,Высокая техника,За решётками,Захват знамени,Идиот,Как я умирал на экране,Лабиринт,Львиный удар,Непобедимый,Нечто из дневника,Огонь и вода,Отравленный остров,Отшельник Виноградного Пика,Призвание,Романтическое убийство,Слепой Дей Канет,Сто вёрст по реке,Таинственная пластинка,Тайна дома 41,Танец,Трамвайная болезнь,Фантазёры,Чёрный алмаз,Буржуазный дух,Возвращение,Восстание,Враги,Главный виновник,Каждый сам миллионер,Любовница пристава,Маятник весны,Мрак,Нож и карандаш,Огненная вода,Оргия,Пешком на революцию,Покой,Продолжение следует,Рене,Рождение грома,Роковой круг,Самоубийство,Создание Аспера,Торговцы,Труп-невидимка,Узник «Крестов»,Ученик чародея,Фантастическое провидение,Человек с дачи Дурново,Чёрный автомобиль,Шедевр,Эсперанто,Ату его!,Борьба со смертью,Бука-невежа,Ваня рассердился на человечество,Весёлый мертвец,Вперёд и назад,Выдумка парикмахера,Как я был царём,Карнавал,Клубный арап,Колосья,Лакей плюнул в кушанье,Легче стало,Отставший взвод,Преступление Отпавшего Листа,Пустяки,Разговор,Сделайте бабушку,Сила непостижимого,Старик ходит по кругу,Три свечи,Волшебное безобразие,Истребитель,Гриф,Состязание в Лиссе,Белый огонь,В гостях у приятеля,Канат,Корабли в Лиссе,Монте-Кристо,Нежный роман,Новогодний праздник отца и маленькой дочери,Сарынь на кичку,Тифозный пунктир,Бунт на корабле «Альцест»,Гениальный игрок,Гладиаторы,Голос и глаз,Ива,Как бы там ни было,Лошадиная голова,Приказ по армии,Пропавшее солнце,Путешественник Уы-Фью-Эой,Русалки воздуха,Сердце пустыни,Словоохотливый домовой,Убийство в Кунст-Фише,Безногий,Белый шар,Бродяга и начальник тюрьмы,Весёлый попутчик,Гатт, Витт и Редотт,Голос сирены,Заколоченный дом,Крысолов,На облачном берегу,Обезьяна,По закону,Случайный доход,Золото и шахтёры,Победитель,Серый автомобиль,Четырнадцать футов,Шесть спичек,Брак Августа Эсборна,Змея,Личный приём,Нянька Гленау,Чужая вина,Два обещания,Запутанный круг,Легенда о Фергюсоне,Слабость Даниэля Хортона,Странный вечер,Фанданго,Четыре гинеи,Акварель,Социальный рефлекс,Элда и Анготея,Ветка омелы,Вор в лесу,Гнев отца,Измена,Открыватель замков,Бочка пресной воды,Зелёная лампа,История одного ястреба,Молчание
+</p>
+        </div>
+
+    </div>
+    <button id="toggle" class="toggle-i toggle i">
+        <div class="cross">
+            <div class="x"></div>
+            <div class="y"></div>
+        </div>
+    </button>
+    <div id="grin" class="wrapper about hide accelerate d-none">
+        <div class="cell accelerate">
+            <div class="cables center accelerate" style="max-width: 88%; margin-top: 80px;">
+                <div class="panel accelerate">
+                    <header>
+                        <h2><em>ВОЛШЕБНОЕ ЮБИЛЕЙСТВО.</em></h2>
+                    </header>
+                    <p class="text-left">23 августа 1880 года родился известный писатель Александр Грин. Сегодня исполнилось 140 лет со дня его рождения.</p>
+                    <p class="text-left">«Писатель солнечный и несмотря на трудную судьбу счастливый, потому что через все его произведения победно проходит глубокая и светлая Вера в человека, дружбу, верность и осуществление мечты» ,- словами его современников. Грин обладал потрясающей смелостью совершенно не стесняться романтики, не стесняться мечты, создавать образы, воплощающие благородство, чистоту, душевную юность, образы сверкающего счастья и Юга-во всей его роскоши, тем более красочном и ослепительном, что весь этот гриновский мир создавался во многом в стуже голодного революционного Петрограда. Наверное, лучшие произведения создаются не с натуры, а именно силой мечты. Во всяком случае, Грину удавалось. Его, конечно, часто не понимали, и сейчас тоже редко ценят: он как будто напрашивается на обвинение не читавших, а что-то слышавших, в сентиментальности, восторженности, оторванности от жизни... А ему было всё равно. Он был слишком большим художником, чтобы думать о публике. Он создавал особенный и ни на что в мировой литературе не похожий мир, какой-то прообраз жизни, такой, какой она никогда не бывает. Это не сказка и не легенда. Это отлитая в слова мечта. В русской литературе он казался иностранцем(да и псевдоним наводил на такие мысли)... Анна Ахматова о нём как -то сказала : «Грин- это перевод с неизвестного». И в  сущности была в чём -то точна. Грин- это не о России. Это о блеске южных морей, о глазастых девушках, с прекрасными выдуманными именами, о тавернах, бригантинах... Но как же это всё удивительно хорошо, И каким восхитительным языком это написано...</p>
+                    <p class="text-left">Спустя 97 лет после создания  А. Грином  легендарной феерии «Алые паруса», - они таки напоролись на МЭТЛУГовский риф и это воистину стало фееричным...
+                    <ul class="links">
+                        <li style="width: 100%">
+                            <a href="#" onclick="hideDetailsCloud('#grin')" title="Close">
+                                <i class="fa fa-times"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="about" class="wrapper about hide accelerate d-none">
+        <div class="cell accelerate">
+            <div class="cables center accelerate" style=" margin-top: 80px;">
+                <div class="panel accelerate">
+                    <br>
+                    <p class="text-left">...И она вяжет носки <br>
+                        Из шерсти для кошки <br>
+                        А кошка проснулась <br>
+                        И играет с клубком <br>
+                        А кошка не знает <br>
+                        Кошка даже не знает <br>
+                        Что эту старуху <br>
+                        Что сгорбилась в кресле <br>
+                        Что эту старуху <br>
+                        Когда-то звали Ассоль...</p>
+
+                    <h5 class="text-right" style="margin-right: 15px">И. Сукачёв</h5>
+                    <br><br>
+                    <p class="text-left">
+                        ...В глазницах хижин рыбьи голоса <br>
+                        Безмолвно шествуют к не слышащему уху. <br>
+                        Из клети, буйствуя, стекает полоса <br>
+                        Ладошки нервной – будто <br>
+                        Танцует рыба в неводе ловца. <br>
+                        Лукавый голос божьего раба <br>
+                        Сто лезвий сети на чело обрушил - <br>
+                        И разгорелась смутная алчба – <br>
+                        Зовущая из невода – на сушу. <br>
+                        Волна волну накрыла – поглотить. <br>
+                        О камень камень бьётся – чтоб согреться. <br>
+                        Лукавый голос обвивает нить <br>
+                        Вокруг разорванного сетью сердца. <br>
+                        Законы рыбьи в том, чтоб уходить <br>
+                        И пасть разинуть для добыч – не песен, <br>
+                        В толпе жестокой просит пленник пить... <br>
+                        Как этот невод тесен! <br>
+                        Невыносимо сладостна алчба <br>
+                        Иной – неокровавленной печали. <br>
+                        И рыбы удивлённо созерцали <br>
+                        Священный крик Господнего Раба. <br>
+                    </p>
+
+                    <h5 class="text-right" style="margin-right: 15px">И. Песенка</h5>
+                    <br><br>
+                    <header>
+                        <h5 class="pull-left">Дорогой зритель,</h5>
+                    </header>
+                    <p class="text-left">без твоего эмоционального восприятия эта фантазия будет не полной. Оставь, пожалуйста, свою бегущую... </p>
+                    <p class="text-right mt--10">...по этим волнам.</p>
+                    <p>Оставить комментарий и проследить за динамичным изменением этого фантазийного видениея можно в любой момент до следующей инсталляции в сентябре 2020.</p>
+
+{#                    {% if app.user %}#}
+{#                        {{ form_start(form) }}#}
+{#                        <div class="d-none">{{ form_row(form.username) }}</div>#}
+{#                        {{ form_row(form.text) }}#}
+{#                        {{ form_row(form.mediaLink) }}#}
+{#                        {{ form_row(form.type) }}#}
+{#                        <button type="submit" class="d-none add-comment"></button>#}
+{#                        <ul class="links">#}
+{#                            <li><a>{{ app.user }}</a></li>#}
+{#                            <li><a href="#" id="add-comment">ОСТАВИТЬ КОММЕНТАРИЙ</a></li>#}
+{#                        </ul>#}
+{#                        {{ form_end(form) }}#}
+{#                    {% else %}#}
+{#                        {{ form_start(form) }}#}
+{#                        <div class="form-group">#}
+{#                            {{ form_widget(form.username) }}#}
+{#                        </div>#}
+{#                        {{ form_row(form.text) }}#}
+
+{#                        {{ form_row(form.mediaLink) }}#}
+{#                        {{ form_row(form.type) }}#}
+{#                        <button type="submit" class="d-none add-comment"></button>#}
+{#                        <ul class="links">#}
+{#                            <li><a href="{{ path('connect_google_start') }}"><i class="fab fa-google"></i><span style="margin-left: 15px;font-weight: bold;">Bойти в Google</span></a></li>#}
+{#                            <li><a href="#" id="add-comment">ОСТАВИТЬ КОММЕНТАРИЙ</a></li>#}
+{#                        </ul>#}
+{#                        {{ form_end(form) }}#}
+{#                    {% endif %}#}
+                    <div class="col-md-12 col-sm-12">
+                        <div class="comments-list">
+                            {% for comment in comments %}
+                                {% if comment.user %}
+                                    {% set avatar = comment.user.avatar %}
+                                    {% set user = comment.user %}
+                                {% else %}
+                                    {% set avatar = asset('src/img/logo.jpg') %}
+                                    {% set user = comment.username %}
+                                {% endif %}
+                                <div class="col-sm-12">
+                                    <div class="media">
+                                        <div class="media-body text-left">
+                                            <h4 class="media-heading user_name"><img style="width: 40px" class="rounded-circle" src="{{ avatar }}" alt=""> {{ user }}</h4>
+
+                                            {% if comment.type == 'audio' %}
+                                                {{ comment.text|raw }}
+                                                <audio  controlsList="nodownload" controls style="z-index: 150;width: 100%">
+                                                    <source src="{{ comment.mediaLink }}" type="audio/mpeg">
+                                                    Your browser does not support the audio element.
+                                                </audio>
+                                            {% endif %}
+                                            {% if comment.type == 'video' %}
+                                                {{ comment.text|raw }}
+                                                <div class="embed-responsive embed-responsive-16by9">
+                                                    <iframe class="embed-responsive-item" src="https://www.youtube-nocookie.com/embed/{{ comment.mediaLink }}?showinfo=1&modestbranding=1&rel=0&fs=1&iv_load_policy=3" frameborder="0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                                                </div>
+                                            {% endif %}
+                                            {% if comment.type is null %}
+                                                {{ comment.text|raw }}
+                                            {% endif %}
+                                            {% if comment.type == 'image' %}
+                                                <img width="100%" src="{{ comment.mediaLink }}" alt="">
+                                            {% endif %}
+                                        </div>
+                                        <div class="text-right">
+                                            <p><small>{{ comment.createdAt|date('Y-m-d H:i') }}</small></p>
+                                            {% if comment.installation.category is not null and comment.installation.category.title == '32-may'%}
+                                                <div>
+                                                    <img width="40px" src="{{ asset('build/img/dandelion_PNG12853.png') }}" alt="">
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <ul class="links">
+                        <li style="width: 100%">
+                            <a style="cursor: pointer" onclick="hideDetails()" title="Close">
+                                <i class="fa fa-times"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block footer %}{% endblock footer %}
+
+{% block javascripts %}
+
+    <!-- Scripts -->
+    <script src="{{ asset('build/js/libraries.min.js') }}"></script>
+    <script src="{{ asset('build/js/jquery.parallax.js') }}"></script>
+    <script>
+        hideImg();
+        function showImg() {
+            $('.ship img').show(500)
+        }
+        function hideImg() {
+            $('.ship img').hide(500)
+        }
+        window.onload = function() {
+            //preload mouse down image here via Image()
+            $(".ship").bind('touchstart', function(){
+                $('.ship img').show(500)
+            }).bind('touchend', function(){
+                $('.ship img').hide(500)
+            });
+        }
+        // jQuery Selections
+        var $html = $('html'),
+            $container = $('#container'),
+            $toggle = $('.toggle-i'),
+            $about = $('#about'),
+            $scene = $('#scene');
+
+        // Hide browser menu.
+        (function() {
+            setTimeout(function(){window.scrollTo(0,0);},0);
+        })();
+
+        // Setup FastClick.
+        FastClick.attach(document.body);
+
+        // Add touch functionality.
+        if (Hammer.HAS_TOUCHEVENTS) {
+            $container.hammer({drag_lock_to_axis: true});
+            _.tap($html, 'a,button,[data-tap]');
+        }
+
+        // Add touch or mouse class to html element.
+        $html.addClass(Hammer.HAS_TOUCHEVENTS ? 'touch' : 'mouse');
+
+        // Resize handler.
+        (resize = function() {
+            $scene[0].style.width = window.innerWidth + 'px';
+            $scene[0].style.height = window.innerHeight + 'px';
+        })();
+
+        // Attach window listeners.
+        window.onresize = _.debounce(resize, 200);
+        window.onscroll = _.debounce(resize, 200);
+
+        function showDetails() {
+            $about.removeClass('d-none');
+            setTimeout(function () {
+                $about.removeClass('hide');
+                $toggle.removeClass('i');
+            }, 100)
+        }
+
+        function hideDetails() {
+            setTimeout(function () {
+                $about.addClass('d-none');
+            }, 500)
+            $about.addClass('hide');
+            $toggle.addClass('i');
+        }
+
+        function showDetailsCloud(cloudSection) {
+            $cloud = $(cloudSection)
+            $cloud.removeClass('d-none');
+            setTimeout(function () {
+                $cloud.removeClass('hide');
+            }, 100)
+        }
+
+        function hideDetailsCloud(cloudSection) {
+            $cloud = $(cloudSection)
+            setTimeout(function () {
+                $cloud.addClass('d-none');
+            }, 500)
+            $cloud.addClass('hide');
+            $iframe = $(cloudSection + ' iframe');
+            $iframe.attr("src", $iframe.attr("src"));
+        }
+
+        {% if modalShow is defined and modalShow is not null %}
+            showDetails()
+        {% endif %}
+        // Listen for toggle click event.
+        $toggle.on('click', function(event) {
+            $toggle.hasClass('i') ? showDetails() : hideDetails();
+        });
+
+        // Pretty simple huh?
+        $scene.parallax();
+        $('#add-comment').on('click', function () {
+            $('.add-comment').click()
+        })
+        var wrapper = document.querySelector('.marquee-wrapper'),
+            marquee = document.querySelector('.marquee'),
+            wrapperWidth = wrapper.offsetWidth,
+            marqueeWidth = marquee.scrollWidth;
+
+        document.querySelector('button').onclick = function() {
+            clearInterval(interval)
+        }
+
+        function move() {
+            var currentTX = getComputedStyle(marquee).transform.split(',');
+            if( currentTX[4] === undefined ) {
+                currentTX = -1;
+            } else {
+                currentTX = parseFloat(currentTX[4]) - 1;
+            }
+
+            if(-currentTX >= marqueeWidth) {
+                marquee.style.transform = 'translateX(' + wrapperWidth + 'px)';
+
+            } else {
+                marquee.style.transform = 'translateX(' + currentTX + 'px)';
+            }
+        }
+
+        var interval = setInterval(move, 10);
+    </script>
+
+{% endblock %}

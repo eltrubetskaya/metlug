@@ -1,0 +1,324 @@
+{% extends 'layout.html.twig' %}
+{% block title %}{{ installation.description }}{% endblock %}
+{% block stylesheets %}
+    <link rel="stylesheet" type="text/css" href="{{ asset('build/css/scrollpath.css') }}" />
+    <link href="https://fonts.googleapis.com/css?family=Terminal+Dosis&subset=latin" rel="stylesheet" type="text/css">
+    <script type="text/javascript" src="{{ asset('build/js/prefixfree.min.js') }}"></script>
+    {{ parent() }}
+    <link rel="stylesheet" type="text/css" href="{{ asset('build/css/06-11-2020.css') }}" />
+    <link rel="stylesheet" href="{{ asset('build/css/jquery.fancybox.min.css') }}">
+{% endblock %}
+
+
+{% block menu %}
+    <div class="overlay"></div>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark pb-0" id="mainNav">
+        <div class="container-fluid">
+            <div class="col-1 d-none d-sm-none d-md-block">
+                <a href="{{ path('installation_show', {title: '15-10-2020'}) }}" title="Фридрих Ницше">
+                    <button class="toggle-i toggle i toggle-left">
+                        <div class="cross">
+                            <div class="x"></div>
+                            <div class="y"></div>
+                        </div>
+                    </button>
+                </a>
+            </div>
+            <div class="col-md-10 col-12">
+                <a class="navbar-brand js-scroll-trigger" href="{{ path('homepage') }}">
+                    <span class="notranslate" translate="no">{{ "The «METLUG» Theatre - means we're from Lugansk City"|raw }}</span>
+                </a>
+            </div>
+            <div class="col-1 d-none d-sm-none d-md-block">
+                <a href="{{ path('installation_show', {title: '24-12-2020'}) }}" title="Сочельник у МЭТЁлки">
+                <button class="toggle i toggle-right">
+                        <div class="cross">
+                            <div class="x"></div>
+                            <div class="y"></div>
+                        </div>
+                    </button>
+                </a>
+            </div>
+        </div>
+    </nav>
+{% endblock %}
+
+{% block content %}
+    <div class="container" style="margin-top: 20px; position: absolute">
+        <div class="row">
+            <div class="col-12  col-sm-4 text-center">
+                <img src="{{ asset('src/img/sokolov1.jpg') }}" alt="">
+            </div>
+            <div class="col-12 col-sm-8 text-center">
+                <p style="font-size: 24px">
+                    Всем привет!<br>
+                    6 ноября 1943 года родился прозаик, эссеист, поэт, яркий представитель потока российского сознания - Саша Соколов.
+                    <br>В день его рождения в 2020 году МЭТЛУГ имеет уникальную возможность выпустить инсталляцию при жизни автора, чему мы очень рады. В театре МЭТЛУГ состоялось две постановки произведения С.С. "Школа для дураков" в 1999 году и в 2004 году.
+                </p>
+            </div>
+        </div>
+    </div>
+    <nav class="nav-footer" style="z-index: 1">
+        <ul>
+            <li><a href="#start">1</a></li>
+            <li><a href="#description">2</a></li>
+            <li><a href="#syntax">3</a></li>
+            <li><a href="#scrollbar">4</a></li>
+            <li><a href="#rotations">5</a></li>
+            <li><a href="#rotations-rotated">6</a></li>
+            <li><a href="#source">7</a></li>
+            <li><a href="#follow">8</a></li>
+        </ul>
+    </nav>
+    <div class="wrapper">
+        <div class="demo">
+            <h1>
+                <a href="https://www.youtube-nocookie.com/embed/nize_R4aZxA?showinfo=1&modestbranding=1&rel=0&fs=1&iv_load_policy=3" class="video-img-bg" data-fancybox data-ratio="2">
+                    Саша Соколов
+                </a>
+            </h1>
+            <span class="arrow">&darr;</span>
+            <a data-toggle="modal" data-target="#modalVideo" style="cursor: pointer">
+                Школа для дураков
+            </a>
+            <span class="arrow">&darr;</span>
+        </div>
+
+        <div class="description">
+            <span class="big">Преврати дождь в град, день – в ночь, хлеб наш насущный дай нам днесь, гласный звук сделай шипящим</span>
+        </div>
+
+        <div class="syntax">
+            <span class="big">Очень красивая. Почти красивая. Почти некрасивая, мечтающая о полевых цветах.</span>
+        </div>
+
+        <div class="scrollbar">
+            <span class="big">Люд, шедший мимо, был щупл, зябл, приезж..</span>
+        </div>
+
+        <div class="rotations">
+            <span class="big">Но вот на поляну являются косари. Их инструменты, их двенадцатиручные косы,</span>
+            <span class="upside-down big">тоже блестят на солнце, но не золотом, как у музыкантов, а серебром, И косари начинают косить.</span>
+        </div>
+
+        <div class="source">
+				<span class="big">Жить и пошло, и вредно. Однако смерть - не выход.<span>
+                    </span>
+                </span>
+        </div>
+
+        <div class="follow">
+            <span class="big">Хитер. Хитер и робок народ мой перед сыном его.</span>
+        </div>
+    </div>
+    <button id="toggle" class="toggle-i toggle i" data-toggle="modal" data-target="#commandModal" title="Добавить комментарий">
+        <div class="cross">
+            <div class="x"></div>
+            <div class="y"></div>
+        </div>
+    </button>
+    <!-- Modal -->
+    <div class="modal fade" id="commandModal" tabindex="-1" role="dialog" aria-labelledby="commandModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header text-muted">
+                    <p>
+                        <br>В Ленинграде-городе, у пяти углов,
+                        <br>Получил по морде Саня Соколов.
+                        <br>Пел не музыкально, скандалил.
+                        <br>Ну и значит правильно, что дали.
+                        <br>
+                        <br>В Ленинграде-городе тишь и благодать.
+                        <br>Где шпана и ворог где, - их просто не видать.
+                        <br>Правда - не сравнить с Афинами, прохладно.
+                        <br>Правда шведы с финами, ну ладно.
+                        <br>
+                        <br>В Ленинграде-городе, как везде такси;
+                        <br>Но не остановят - гады, даже не проси.
+                        <br>Если водку сильно пьешь, по пьянке -
+                        <br>Не захочешь, а дойдешь к стоянке.
+                        <br>
+                        <br>В Ленинграде-городе, у пяти углов,
+                        <br>Получил по морде наш Санька Соколов.
+                        <br>Пел не музыкально, говорят: скандалил.
+                        <br>Ну и значит правильно, что дали
+                        <br>
+                    <span class="text-right" style="display: block">B. Высоцкий</span>
+                    <br><br><br>
+                        ...Что тра кто там
+                        <br>та где там
+                        <br>там там Вета ветла ветлы
+                        <br>ветка там за окном в доме том
+                        <br>тра та том о  ком  о  чем
+                        <br>о Ветке ветлы о ветре
+                        <br>тарарам трамваи т р а м в а и аи
+                        <br>вечер добрый билеты би леты
+                        <br>чего нет Леты
+                        <br>реки Леты ее нету
+                        <br>вам аи цвета ц Вета  ц Альфа  Вета  Гамма
+                        <br>и так далее чего никто не знает
+                        <br>потому что никто не хотел учить нас греческому
+                        <br>было непростительной ошибкой с их стороны
+                        <br>не  то  не  та  нетто брутто  Италия
+                        <br>итальянский  человек  Данте
+                        <br>человек  Бруно человек Леонардо
+                        <br>... хочу стрекоз ... <a href="{{ path('lib_read', {title: 'shkola'}) }}" class="text-muted" target="_blank" > читать полностью</a>
+                        <br>
+                        <span class="text-right" style="display: block">C. Соколов</span>
+                        <br><br><br>
+                        <small style="font-size: 20px">Если у Вас есть что сказать, можете сказать здесь. Приветствуеться любое высказывание на тему "Саша Соколов". Традиционно любые изменения будут возможны для участников и наблюдателей только до следующей инсталляции, которая начнется 24 декабря 2020года "....."!</small>
+                    </p>
+                </div>
+                                {% if app.user %}
+                                    {{ form_start(form) }}
+                                    <div class="modal-header text-muted">
+                                        <h5 class="modal-title" id="exampleModalLongTitle">{{ app.user }}</h5>
+                                    </div>
+                                    <div class="modal-body">
+                                        <div class="d-none">{{ form_row(form.username) }}</div>
+                                        {{ form_row(form.text) }}
+
+                                        <div style="font-size: 20px">{{ form_row(form.mediaLink) }}</div>
+                                        <div>{{ form_row(form.type) }}</div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <div class="col-6 pr-0">
+
+                                        </div>
+                                        <div class="col-6 pl-0 pr-0">
+                                            <button type="submit" class="col-12 btn btn-secondary" style="height: auto">Оставить Комментарий</button>
+                                        </div>
+                                    </div>
+                                    {{ form_end(form) }}
+                                {% else %}
+                                    {{ form_start(form) }}
+                                    <div class="modal-body" >
+                                        {{ form_widget(form.username) }}
+                                        <hr>
+                                        <div class="">{{ form_row(form.text) }}</div>
+                                        <div class="custom-file">
+                                            {{ form_row(form.mediaLink) }}
+                                        </div>
+                                        <div  style="font-size: 20px">{{ form_row(form.type) }}</div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <div class="col-6 pr-0">
+                                            <a class="btn btn-primary" href="{{ path('connect_google_start') }}"><i class="fab fa-google"></i><span style="margin-left: 15px;font-weight: bold;">Bойти в Google</span></a>
+                                        </div>
+                                        <div class="col-6 pl-0 pr-0">
+                                            <button type="submit" class="col-12 btn btn-secondary" style="height: auto">Оставить Комментарий</button>
+                                        </div>
+                                    </div>
+                                    {{ form_end(form) }}
+                                {% endif %}
+                <div class="col-md-12 col-sm-12">
+                    <div class="comments-list">
+                        {% for comment in comments %}
+                            {% if comment.user %}
+                                {% set avatar = comment.user.avatar %}
+                                {% set user = comment.user %}
+                            {% else %}
+                                {% set avatar = asset('src/img/logo.jpg') %}
+                                {% set user = comment.username %}
+                            {% endif %}
+                            <div class="col-sm-12 text-muted">
+                                <div class="media">
+                                    <div class="media-body text-left">
+                                        <h4 class="media-heading user_name"><img style="width: 40px" class="rounded-circle" src="{{ avatar }}" alt=""> {{ user }}</h4>
+                                            {{ comment.text|raw }}
+
+                                        {% if comment.type == 'image' and comment.mediaLink %}
+                                            <div class="col-12" >
+                                                <img width="300px" height="300px" src="{{ comment.mediaLink }}" alt="{{ installation.description }}">
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                    <div class="text-right">
+                                        <p><small>{{ comment.createdAt|date('Y-m-d H:i') }}</small></p>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <div class="modal-footer">
+                        <div class="col-12 pr-0 text-center">
+                            <a href="#" class="close" style="display: contents" data-dismiss="modal" aria-label="Close">
+                                <i class="fa fa-times" style="color: red"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!-- Modal -->
+<div class="modal fade" id="modalVideo" tabindex="-1" role="dialog" aria-labelledby="commandModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <p>
+                    <a href="https://www.youtube-nocookie.com/embed/LzsFXxLKQdk?start=125&showinfo=1&modestbranding=1&rel=0&fs=1&iv_load_policy=3" class="video-img-bg  text-muted" data-fancybox data-ratio="2">Спектакль театра МЭТЛУГ - 1999 год</a>
+                    <br>
+                    <br>
+                    <a href="https://www.youtube-nocookie.com/embed/nbR1jEf3E24?showinfo=1&modestbranding=1&rel=0&fs=1&iv_load_policy=3" class="video-img-bg  text-muted" data-fancybox data-ratio="2">Спектакль театра МЭТЛУГ - вторая редакция - 2004 год</a>
+                    <br>
+                    <br>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+{% block footer %}
+    <!-- Footer -->
+    <nav class="footer d-none d-sm-none d-md-block" style="position: fixed;
+    z-index: 1;
+    bottom: 0;
+    background: rgba(10,10,10, 0.5);
+    font-family: Helvetica, Arial, sans-serif;
+    font-weight: normal;
+    right: 0;
+    font-size: 20px;
+    float: right;
+    left: 60%;
+    padding: 25px 36px 5px 10px;
+    border-radius: 5px;">
+                    <ul class="list-inline social-buttons">
+                        <li class="list-inline-item">
+                            <a href="https://www.youtube.com/channel/UCiq3o9MMI6CsE7Tug1AY5Ew/videos" title="Youtube Театр МЭТЛУГ" target="_blank">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <span class="copyright"> &copy; МЭТЛУГ 1995-{{"now"|date("Y")}}</span>
+                        </li>
+                        <li>
+                            <p class="text-center" style="color: white;font-size: 7px;position: absolute;">* Нецензурные, экстремистские и несоответствующие общечеловеческой морали высказывания будут немедленно удалены.</p>
+                        </li>
+                    </ul>
+
+                        </nav>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        {% if modalShow is defined and modalShow is not null %}
+        $('#commandModal').modal('show')
+        {% endif %}
+        // Add the following code if you want the name of the file appear on select
+        $(".custom-file-input").on("change", function() {
+            var fileName = $(this).val().split("\\").pop();
+            $(this).siblings(".custom-file-label").addClass("selected").html(fileName);
+        });
+    </script>
+    <script type="text/javascript" src="https://code.jquery.com/jquery-latest.pack.js"></script>
+    <script type="text/javascript" src="{{ asset('build/js/jquery.easing.1.3.js') }}"></script>
+    <script type="text/javascript" src="{{ asset('build/js/jquery.scrollpath.js') }}"></script>
+    <script type="text/javascript" src="{{ asset('build/js/demo.js') }}"></script>
+    <script src="{{ asset('build/js/jquery.fancybox.min.js') }}"></script>
+{% endblock %}
