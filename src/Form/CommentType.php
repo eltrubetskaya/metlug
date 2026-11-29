@@ -14,7 +14,7 @@ use Symfony\Component\Validator\Constraints\File;
 
 class CommentType extends AbstractType
 {
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
             ->add('username', TextType::class, [
@@ -35,22 +35,18 @@ class CommentType extends AbstractType
                 'label' => false,
                 'mapped' => false,
                 'constraints' => [
-                    new File([
-                        'maxSize' => '20M',
-                        'mimeTypes' => [
-                            'image/jpeg',
-                            'image/pjpeg',
-                            'image/png',
-                            'image/webp',
-                            'audio/mpeg3',
-                            'audio/x-mpeg-3',
-                            'audio/mpeg',
-                            'audio/x-mpeg',
-                            'video/mp4',
+                    new File(maxSize: '20M', mimeTypes: [
+                        'image/jpeg',
+                        'image/pjpeg',
+                        'image/png',
+                        'image/webp',
+                        'audio/mpeg3',
+                        'audio/x-mpeg-3',
+                        'audio/mpeg',
+                        'audio/x-mpeg',
+                        'video/mp4',
 
-                        ],
-                        'mimeTypesMessage' => 'Please upload a valid jpeg, jpg, png, mp3, mp4 file',
-                    ])
+                    ], mimeTypesMessage: 'Please upload a valid jpeg, jpg, png, mp3, mp4 file')
                 ],
                 'help' => '<i class="fa fa-info-circle" aria-hidden="true"></i> Поддерживаемые форматы jpeg, jpg, png, mp3',
                 'help_html' => true
@@ -64,14 +60,14 @@ class CommentType extends AbstractType
         ;
     }
 
-    public function configureOptions(OptionsResolver $resolver)
+    public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
             'data_class' => Comment::class,
         ]);
     }
 
-    public function getBlockPrefix()
+    public function getBlockPrefix(): string
     {
         return 'comment';
     }

@@ -6,7 +6,7 @@ use KnpU\OAuth2ClientBundle\Client\ClientRegistry;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 
 class GoogleController extends AbstractController
 {
@@ -14,10 +14,10 @@ class GoogleController extends AbstractController
      * Link to this controller to start the "connect" process
      * @param ClientRegistry $clientRegistry
      *
-     * @Route("/connect/google", name="connect_google_start", methods={"GET"})
      *
      * @return RedirectResponse
      */
+    #[Route(path: '/connect/google', name: 'connect_google_start', methods: ['GET'])]
     public function connect(ClientRegistry $clientRegistry)
     {
         return $clientRegistry
@@ -37,9 +37,9 @@ class GoogleController extends AbstractController
      * @param Request $request
      * @param ClientRegistry $clientRegistry
      *
-     * @Route("/connect/google/check", name="connect_google_check", methods={"GET"})
      * @return RedirectResponse
      */
+    #[Route(path: '/connect/google/check', name: 'connect_google_check', methods: ['GET'])]
     public function connectCheck(Request $request, ClientRegistry $clientRegistry)
     {
         return $this->redirectToRoute('installation_show', ['title' => '08-02-2023', 'modalShow' => true]);

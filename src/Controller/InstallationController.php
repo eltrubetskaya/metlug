@@ -6,20 +6,15 @@ use App\Entity\Comment;
 use App\Entity\Installation;
 use App\Form\CommentType;
 use App\Repository\CommentRepository;
-use Doctrine\Common\Collections\Criteria;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 
-/**
- * @Route("/installation")
- */
+#[Route(path: '/installation')]
 class InstallationController extends AbstractController
 {
-    /**
-     * @Route("/{title}", name="installation_show", methods={"GET"})
-     */
+    #[Route(path: '/{title:installation}', name: 'installation_show', methods: ['GET'])]
     public function show(Request $request, CommentRepository $commentRepository, Installation $installation): Response
     {
         $comment = new Comment();
@@ -35,7 +30,7 @@ class InstallationController extends AbstractController
             'form' => $form->createView(),
             'comments' => $commentRepository->findBy([
                 'installation' => $installation,
-            ], ['createdAt' => Criteria::DESC])
+            ], ['createdAt' => 'DESC'])
         ]);
     }
 }

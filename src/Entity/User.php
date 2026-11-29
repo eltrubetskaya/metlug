@@ -8,67 +8,54 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Security\Core\User\UserInterface;
 
-/**
- * @ORM\Entity(repositoryClass=UserRepository::class)
- */
-class User implements UserInterface
+#[ORM\Entity(repositoryClass: UserRepository::class)]
+class User implements UserInterface, \Stringable
 {
-    /**
-     * @ORM\Id()
-     * @ORM\GeneratedValue()
-     * @ORM\Column(type="integer")
-     */
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column(type: 'integer')]
     private $id;
 
-    /**
-     * @ORM\Column(type="string", length=180, unique=true)
-     */
+    #[ORM\Column(type: 'string', length: 180, unique: true)]
     private $email;
 
     /**
      * @var string
-     *
-     * @ORM\Column(type="string", length=180)
      */
+    #[ORM\Column(type: 'string', length: 180)]
     private $googleId;
 
     /**
      * @var string
-     *
-     * @ORM\Column(type="string", length=180)
      */
+    #[ORM\Column(type: 'string', length: 180)]
     private $firstName;
 
     /**
      * @var string
-     *
-     * @ORM\Column(type="string", length=180)
      */
+    #[ORM\Column(type: 'string', length: 180)]
     private $lastName;
 
     /**
      * @var string
-     *
-     * @ORM\Column(type="string", length=180)
      */
+    #[ORM\Column(type: 'string', length: 180)]
     private $avatar;
 
     /**
      * @var bool
-     *
-     * @ORM\Column(type="boolean", options={"default" = true})
      */
+    #[ORM\Column(type: 'boolean', options: ['default' => true])]
     private $subscribed = true;
 
-    /**
-     * @ORM\Column(type="json")
-     */
+    #[ORM\Column(type: 'json')]
     private $roles = [];
 
     /**
      * @var Collection
-     * @ORM\OneToMany(targetEntity="Comment", mappedBy="user")
      */
+    #[ORM\OneToMany(targetEntity: \Comment::class, mappedBy: 'user')]
     private $comments;
 
     public function __construct()
@@ -100,7 +87,7 @@ class User implements UserInterface
      *
      * @see UserInterface
      */
-    public function getUsername(): string
+    public function getUserIdentifier(): string
     {
         return (string) $this->email;
     }
@@ -127,23 +114,8 @@ class User implements UserInterface
     /**
      * @see UserInterface
      */
-    public function getPassword()
-    {
-        // not needed for apps that do not check user passwords
-    }
-
-    /**
-     * @see UserInterface
-     */
-    public function getSalt()
-    {
-        // not needed for apps that do not check user passwords
-    }
-
-    /**
-     * @see UserInterface
-     */
-    public function eraseCredentials()
+    #[\Deprecated]
+    public function eraseCredentials(): void
     {
         // If you store any temporary, sensitive data on the user, clear it here
         // $this->plainPassword = null;
@@ -231,7 +203,7 @@ class User implements UserInterface
         return $this->comments;
     }
 
-    public function __toString()
+    public function __toString(): string
     {
         return $this->getFirstName() . ' ' . $this->getLastName();
     }

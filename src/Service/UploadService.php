@@ -2,7 +2,6 @@
 
 namespace App\Service;
 
-use Filestack\Filelink;
 use Filestack\FilestackClient;
 use Filestack\FilestackException;
 use Psr\Log\LoggerInterface;
@@ -13,15 +12,10 @@ class UploadService
      * @var FilestackClient
      */
     private $client;
-    /**
-     * @var LoggerInterface
-     */
-    private $logger;
 
-    public function __construct(string $apiKey, LoggerInterface  $logger)
+    public function __construct(string $apiKey, private readonly LoggerInterface  $logger)
     {
         $this->client = new FilestackClient($apiKey);
-        $this->logger = $logger;
     }
 
     public function upload($filepath): ?string

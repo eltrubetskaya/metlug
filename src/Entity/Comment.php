@@ -5,58 +5,44 @@ namespace App\Entity;
 use App\Repository\CommentRepository;
 use Doctrine\ORM\Mapping as ORM;
 
-/**
- * @ORM\Entity(repositoryClass=CommentRepository::class)
- */
+#[ORM\Entity(repositoryClass: CommentRepository::class)]
 class Comment
 {
     public const TYPE_AUDIO = 'audio';
     public const TYPE_VIDEO = 'video';
     public const TYPE_IMAGE = 'image';
 
-    /**
-     * @ORM\Id()
-     * @ORM\GeneratedValue()
-     * @ORM\Column(type="integer")
-     */
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column(type: 'integer')]
     private $id;
 
-    /**
-     * @ORM\Column(type="string", nullable=true)
-     */
+    #[ORM\Column(type: 'string', nullable: true)]
     private $username;
 
-    /**
-     * @ORM\Column(type="text")
-     */
+    #[ORM\Column(type: 'text')]
     private $text;
 
-    /**
-     * @ORM\Column(type="string", nullable=true)
-     */
+    #[ORM\Column(type: 'string', nullable: true)]
     private $type;
 
-    /**
-     * @ORM\Column(type="string", nullable=true)
-     */
+    #[ORM\Column(type: 'string', nullable: true)]
     private $mediaLink;
 
 
-    /**
-     * @ORM\Column(type="datetime")
-     */
+    #[ORM\Column(type: 'datetime')]
     private $createdAt;
 
     /**
      * @var User
-     * @ORM\ManyToOne(targetEntity="User", inversedBy="comments")
      */
+    #[ORM\ManyToOne(targetEntity: \User::class, inversedBy: 'comments')]
     private $user;
 
     /**
      * @var Installation
-     * @ORM\ManyToOne(targetEntity="Installation", inversedBy="comments")
      */
+    #[ORM\ManyToOne(targetEntity: \Installation::class, inversedBy: 'comments')]
     private $installation;
 
     public function __construct()
