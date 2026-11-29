@@ -1,150 +1,167 @@
 'use strict'
 
-let gulp = require('gulp'),
-  scss = require('gulp-sass'),
-  sourcemaps = require('gulp-sourcemaps'),
-  babel = require('gulp-babel'),
-  concat = require('gulp-concat'),
-  plumber = require('gulp-plumber'),
-  imagemin = require('gulp-imagemin')
+const { src, dest, series, parallel, watch: watchFiles } = require('gulp')
+const concat = require('gulp-concat')
+const sass = require('gulp-sass')(require('sass'))
 
-let SASS_INCLUDE_PATHS = [
-  './node_modules/bootstrap/scss',
-]
+const BUILD = './public/build'
 
-function handleError (err) {
-  console.log(err.toString())
-  this.emit('end')
+// Binary assets (images, fonts) must be read without text encoding in gulp 5,
+// otherwise they are corrupted on copy.
+const BINARY = { encoding: false }
+
+const SASS_OPTIONS = {
+  style: 'compressed',
+  loadPaths: ['./node_modules/bootstrap/scss'],
+  quietDeps: true,
+  // slick-carousel's own SCSS predates Dart Sass 2; these are harmless warnings.
+  silenceDeprecations: ['global-builtin', 'slash-div'],
 }
 
-gulp.task('styles', function () {
-  return gulp.src('./assets/scss/main.scss')
-    .pipe(plumber({errorHandler: handleError}))
-    .pipe(sourcemaps.init())
-    .pipe(scss({outputStyle: 'compressed', includePaths: SASS_INCLUDE_PATHS}))
-    .pipe(sourcemaps.write())
-    .pipe(gulp.dest('./public/build/css'))
-})
+// In watch mode a Sass error is logged instead of stopping the watcher;
+// in a one-off build it fails the build.
+let watching = false
 
-gulp.task('css', function () {
-  return gulp.src('./assets/css/*.css')
-    .pipe(plumber({errorHandler: handleError}))
-    .pipe(gulp.dest('./public/build/css'))
-})
+function compileSass (globs) {
+  const compiler = sass(SASS_OPTIONS)
+  if (watching) compiler.on('error', sass.logError)
+  return src(globs, { sourcemaps: true })
+    .pipe(compiler)
+    .pipe(dest(`${BUILD}/css`, { sourcemaps: true }))
+}
 
-gulp.task('node-bootstrap-css', function () {
-  return gulp.src('./node_modules/startbootstrap-agency/vendor/bootstrap/css/*.css')
-    .pipe(plumber({errorHandler: handleError}))
-    .pipe(gulp.dest('./public/build/css'))
-})
+// --- CSS ---------------------------------------------------------------
 
-gulp.task('slick-styles', function () {
-  return gulp.src([
-      './node_modules/slick-carousel/slick/slick.scss',
+function styles () {
+  return compileSass('./assets/scss/main.scss')
+}
+
+function css () {
+  return src('./assets/css/*.css')
+    .pipe(dest(`${BUILD}/css`))
+}
+
+function nodeBootstrapCss () {
+  return src('./node_modules/startbootstrap-agency/vendor/bootstrap/css/*.css')
+    .pipe(dest(`${BUILD}/css`))
+}
+
+function slickStyles () {
+  return compileSass([
+    './node_modules/slick-carousel/slick/slick.scss',
     './node_modules/slick-carousel/slick/slick-theme.scss',
   ])
-    .pipe(plumber({errorHandler: handleError}))
-    .pipe(sourcemaps.init())
-    .pipe(scss({outputStyle: 'compressed', includePaths: SASS_INCLUDE_PATHS}))
-    .pipe(sourcemaps.write())
-    .pipe(gulp.dest('./public/build/css'))
-})
+}
 
-gulp.task('node-fontawesome-css', function () {
-  return gulp.src([
-      './node_modules/startbootstrap-agency/vendor/fontawesome-free/css/*.css',
-      './node_modules/@fortawesome/fontawesome-free/css/all.css',
+function nodeFontawesomeCss () {
+  return src([
+    './node_modules/startbootstrap-agency/vendor/fontawesome-free/css/*.css',
+    './node_modules/@fortawesome/fontawesome-free/css/all.css',
   ])
-    .pipe(plumber({errorHandler: handleError}))
-    .pipe(gulp.dest('./public/build/css'))
-})
+    .pipe(dest(`${BUILD}/css`))
+}
 
-gulp.task('fonts', function () {
-  return gulp.src([
-      './assets/fonts/*',
-      './node_modules/@fortawesome/fontawesome-free/webfonts/*',
-      './node_modules/slick-carousel/slick/fonts/*',
+// --- Fonts -------------------------------------------------------------
+
+function fonts () {
+  return src([
+    './assets/fonts/*',
+    './node_modules/@fortawesome/fontawesome-free/webfonts/*',
+    './node_modules/slick-carousel/slick/fonts/*',
+  ], { ...BINARY, allowEmpty: true })
+    .pipe(dest(`${BUILD}/webfonts`))
+}
+
+function slickFonts () {
+  return src('./node_modules/slick-carousel/slick/fonts/*', BINARY)
+    .pipe(dest(`${BUILD}/css/fonts`))
+}
+
+// --- JS ----------------------------------------------------------------
+
+function js () {
+  return src('./assets/js/*.js')
+    .pipe(dest(`${BUILD}/js`))
+}
+
+function slickJs () {
+  return src('./node_modules/slick-carousel/slick/slick.min.js')
+    .pipe(dest(`${BUILD}/js`))
+}
+
+function nodeJs () {
+  return src('./node_modules/startbootstrap-agency/js/*.js')
+    .pipe(dest(`${BUILD}/js`))
+}
+
+function libsJs () {
+  return src([
+    './node_modules/jquery/dist/jquery.min.js',
+    './node_modules/bootstrap/dist/js/bootstrap.min.js',
+    './node_modules/bootstrap-validator/dist/validator.js',
+    './node_modules/@fortawesome/fontawesome-free/js/all.js',
   ])
-    .pipe(plumber({errorHandler: handleError}))
-    .pipe(gulp.dest('./public/build/webfonts'))
-})
-
-gulp.task('slick-fonts', function () {
-  return gulp.src([
-      './node_modules/slick-carousel/slick/fonts/*',
-  ])
-    .pipe(plumber({errorHandler: handleError}))
-    .pipe(gulp.dest('./public/build/css/fonts'))
-})
-
-gulp.task('js', function () {
-  return gulp.src('./assets/js/*.js')
-    .pipe(plumber({errorHandler: handleError}))
-    .pipe(sourcemaps.init())
-    .pipe(babel({compact: true}))
-    .pipe(sourcemaps.write())
-    .pipe(gulp.dest('./public/build/js'))
-})
-
-gulp.task('slick-js', function () {
-  return gulp.src('./node_modules/slick-carousel/slick/slick.min.js')
-    .pipe(plumber({errorHandler: handleError}))
-    .pipe(sourcemaps.init())
-    .pipe(babel({compact: true}))
-    .pipe(sourcemaps.write())
-    .pipe(gulp.dest('./public/build/js'))
-})
-
-gulp.task('node-js', function () {
-  return gulp.src('./node_modules/startbootstrap-agency/js/*.js')
-    .pipe(plumber({errorHandler: handleError}))
-    .pipe(sourcemaps.init())
-    .pipe(babel({compact: true}))
-    .pipe(sourcemaps.write())
-    .pipe(gulp.dest('./public/build/js'))
-})
-
-gulp.task('libs-js', function () {
-  return gulp.src([
-    'node_modules/jquery/dist/jquery.min.js',
-    'node_modules/bootstrap/dist/js/bootstrap.min.js',
-    'node_modules/bootstrap-validator/dist/validator.js',
-    'node_modules/@fortawesome/fontawesome-free/js/all.js',
-  ])
-    .pipe(plumber({errorHandler: handleError}))
     .pipe(concat('libs.js'))
-    .pipe(gulp.dest('./public/build/js'))
-})
+    .pipe(dest(`${BUILD}/js`))
+}
 
-gulp.task('node-libs-js', function () {
-  return gulp.src([
-    'node_modules/startbootstrap-agency/vendor/jquery/jquery.min.js',
-    'node_modules/startbootstrap-agency/vendor/bootstrap/js/bootstrap.min.js',
-    'node_modules/startbootstrap-agency/vendor/jquery-easing/jquery.easing.min.js',
+function nodeLibsJs () {
+  return src([
+    './node_modules/startbootstrap-agency/vendor/jquery/jquery.min.js',
+    './node_modules/startbootstrap-agency/vendor/bootstrap/js/bootstrap.min.js',
+    './node_modules/startbootstrap-agency/vendor/jquery-easing/jquery.easing.min.js',
   ])
-    .pipe(plumber({errorHandler: handleError}))
     .pipe(concat('node-libs.js'))
-    .pipe(gulp.dest('./public/build/js'))
-})
+    .pipe(dest(`${BUILD}/js`))
+}
 
-gulp.task('images', function () {
-  gulp.src('assets/images/*')
-    .pipe(imagemin())
-    .pipe(gulp.dest('./public/build/img'))
-})
+// --- Images ------------------------------------------------------------
 
-gulp.task('node-images', function () {
-  gulp.src('node_modules/startbootstrap-agency/img/**/*')
-    .pipe(imagemin())
-    .pipe(gulp.dest('./public/build/img'))
-})
+function nodeImages () {
+  return src('./node_modules/startbootstrap-agency/img/**/*', BINARY)
+    .pipe(dest(`${BUILD}/img`))
+}
 
-gulp.task('watch', ['styles', 'js'], function () {
-  gulp.watch('./assets/scss/**/*.scss', ['styles'])
-  gulp.watch('./assets/css/**/*.css', ['css'])
-  gulp.watch('./assets/js/**/*.js', ['js'])
-})
+// Runs after nodeImages so the project's own images win on name clashes.
+function images () {
+  return src('./assets/images/*', BINARY)
+    .pipe(dest(`${BUILD}/img`))
+}
 
-gulp.task( 'default', ['node-images', 'node-libs-js', 'node-js','node-fontawesome-css', 'node-bootstrap-css', 'libs-js', 'styles', 'css', 'js', 'fonts', 'slick-js', 'slick-styles', 'slick-fonts'], function () {
+// --- Composite tasks ---------------------------------------------------
 
-})
+const build = parallel(
+  series(nodeImages, images),
+  nodeLibsJs,
+  nodeJs,
+  nodeFontawesomeCss,
+  nodeBootstrapCss,
+  libsJs,
+  styles,
+  css,
+  js,
+  fonts,
+  slickJs,
+  slickStyles,
+  slickFonts,
+)
+
+function startWatching (done) {
+  watching = true
+  done()
+}
+
+function watchSources () {
+  watchFiles('./assets/scss/**/*.scss', styles)
+  watchFiles('./assets/css/**/*.css', css)
+  watchFiles('./assets/js/**/*.js', js)
+  watchFiles('./assets/images/*', images)
+}
+
+exports.styles = styles
+exports.css = css
+exports.js = js
+exports.images = series(nodeImages, images)
+exports.build = build
+exports.watch = series(startWatching, build, watchSources)
+exports.default = build
